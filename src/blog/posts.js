@@ -12,6 +12,21 @@ const SUITE_LEGAL_SRC = { label: 'City of Calgary – Legalize an existing secon
 const WATER_SRC = { label: 'City of Calgary – Lawn and landscape watering schedule', url: 'https://www.calgary.ca/water/drought/lawn-watering-schedule.html' }
 const HEAT_SRC = { label: 'D. Li, North Dakota State University – “Managing field surface temperature” (SportsTurf, April 2008)', url: 'https://sturf.lib.msu.edu/article/2008apr14.pdf' }
 const GARAGE_SRC = { label: 'City of Calgary – Garage, shed, gazebo and similar structures', url: 'https://www.calgary.ca/pda/pd/home-building-and-renovations/garages-and-sheds.html' }
+const RESTRICT_SRC = { label: 'City of Calgary – Understanding outdoor water restrictions', url: 'https://www.calgary.ca/water/drought/outdoor-water-restrictions.html' }
+const RESTRICT_NEWS_SRC = { label: 'City of Calgary newsroom – Water restrictions take effect Nov. 4', url: 'https://newsroom.calgary.ca/water-restrictions-take-effect-nov-4-as-bearspaw-south-feeder-main-enters-final-steps-of-construction/' }
+const TREE_SRC = { label: 'City of Calgary – Tree protection bylaws', url: 'https://www.calgary.ca/bylaws/tree-protection.html' }
+const BASEMENT_SRC = { label: 'City of Calgary – Basement development', url: 'https://www.calgary.ca/development/home-building/basements.html' }
+const DRAINAGE_SRC = { label: 'City of Calgary – Drainage bylaw: information for homeowners', url: 'https://www.calgary.ca/uep/water/water-and-wastewater-systems/storm-drainage-system/drainage-bylaw/information-for-homeowners.html' }
+const LOT_DRAINAGE_SRC = { label: 'City of Calgary – Guidelines for homeowners: resolving a lot drainage issue', url: 'https://www.calgary.ca/UEP/Water/Documents/Water-Documents/Guidelines-for-homeowners-Resolving-a-lot-drainage-issue.pdf' }
+const LOT_GRADING_SRC = { label: 'City of Calgary – Lot grading bylaw', url: 'https://www.calgary.ca/water/stormwater/lot-grading-bylaw.html' }
+const YARDSMART_SRC = { label: 'City of Calgary – Be YardSmart', url: 'https://www.calgary.ca/water/programs/yardsmart.html' }
+
+// Temporary City-wide restriction notice shown at the top of watering-related guides.
+// Remove (and set `updated`) once the City lifts Stage 4.
+const STAGE4_NOTICE = {
+  heading: 'Update, November 4, 2026: Stage 4 water restrictions',
+  paragraphs: ['The City of Calgary has put city-wide Stage 4 outdoor water restrictions in place starting November 4, 2026, for approximately four weeks while the Bearspaw South feeder main is connected. During Stage 4, no outdoor watering is allowed — including new sod, seed and young trees — and the watering schedule below is on hold. Check the City’s outdoor water restrictions page for the current stage before you water.']
+}
 
 export const POSTS = [
   {
@@ -182,12 +197,13 @@ export const POSTS = [
     h1: 'Laying New Sod in Calgary: Watering Rules and First-Month Care',
     description: 'Calgary’s lawn watering schedule, the 21-day watering allowance for new sod, and practical tips to help a new lawn root well.',
     published: '2026-10-15',
-    updated: '2026-10-15',
+    updated: '2026-11-04',
     image: '/assets/sod.webp',
     imageAlt: 'Fresh sod being installed in a Calgary yard',
     related: ['sod', 'lot-gardening', 'bobcat-service', 'artificial-grass-installation-turf'],
     intro: 'New sod gives you a finished lawn in a day, but the first few weeks decide whether it roots well. Calgary now has a year-round watering schedule, with a special allowance for new sod. Here is how it works and how to look after a new lawn.',
     sections: [
+      STAGE4_NOTICE,
       {
         heading: 'Calgary’s lawn watering schedule',
         paragraphs: ['The City of Calgary’s lawn and landscape watering schedule has been in effect since April 29, 2026. Watering days depend on the last digit of your street address:'],
@@ -221,8 +237,8 @@ export const POSTS = [
         paragraphs: ['We grade yards, bring in topsoil with our Bobcat, and lay fresh sod for new builds and lawn replacements across Calgary, Airdrie and Chestermere. Free estimates; we speak English, Hindi, Punjabi and Urdu.']
       }
     ],
-    sources: [WATER_SRC],
-    checked: '2026-10-15'
+    sources: [RESTRICT_SRC, WATER_SRC],
+    checked: '2026-11-04'
   },
   {
     slug: 'artificial-turf-vs-real-grass-calgary',
@@ -230,12 +246,13 @@ export const POSTS = [
     h1: 'Artificial Turf vs Real Grass in Calgary: An Honest Comparison',
     description: 'Comparing artificial turf and natural grass for Calgary yards: watering limits, summer surface heat, maintenance, pets and cost over time.',
     published: '2026-10-15',
-    updated: '2026-10-15',
+    updated: '2026-11-04',
     image: '/assets/artificial-grass-installation-turf.webp',
     imageAlt: 'Artificial turf being installed in a Calgary backyard',
     related: ['artificial-grass-installation-turf', 'sod', 'rock', 'flower-bed'],
     intro: 'More Calgary homeowners are asking whether to replace their lawn with artificial turf. Neither choice is right for every yard. Here is a balanced look at the trade-offs for Calgary’s climate.',
     sections: [
+      STAGE4_NOTICE,
       {
         heading: 'Watering: the biggest difference',
         paragraphs: ['Calgary’s year-round watering schedule (in effect since April 29, 2026) limits lawn watering to three set days a week, based on your address, during set hours. Artificial turf needs no regular watering at all, which is a big reason people consider it. A healthy natural lawn on good topsoil can still thrive on the schedule, but thin, sun-baked or sloped areas often struggle.']
@@ -268,8 +285,8 @@ export const POSTS = [
         paragraphs: ['We install both artificial turf and natural sod, along with rock landscaping and flower beds, so we can recommend what suits each part of your yard. Free estimates; we speak English, Hindi, Punjabi and Urdu.']
       }
     ],
-    sources: [WATER_SRC, HEAT_SRC],
-    checked: '2026-10-15'
+    sources: [RESTRICT_SRC, WATER_SRC, HEAT_SRC],
+    checked: '2026-11-04'
   },
   {
     slug: 'retaining-wall-permit-calgary',
@@ -519,6 +536,271 @@ export const POSTS = [
     ],
     sources: [DECK_SRC, GARAGE_SRC, LOCATE_SRC],
     checked: '2026-10-17'
+  },
+  {
+    slug: 'stage-4-water-restrictions-calgary-yard-renovation',
+    title: 'Calgary Stage 4 Water Restrictions: Your Yard & Reno',
+    h1: 'Calgary’s Stage 4 Water Restrictions (November 2026): What They Mean for Your Yard and Renovation',
+    description: 'Calgary’s Stage 4 outdoor water restrictions from Nov. 4, 2026: what’s banned for lawns, new sod, trees, outdoor washing and construction water.',
+    published: '2026-11-04',
+    updated: '2026-11-04',
+    image: '/assets/testimonials/photos/photo_091.jpg',
+    imageAlt: 'Freshly laid sod along a cedar fence in a Calgary backyard by Josan Construction & Landscaping',
+    related: ['sod', 'lot-gardening', 'artificial-grass-installation-turf', 'patios'],
+    intro: 'From November 4, 2026, the City of Calgary has put city-wide Stage 4 outdoor water restrictions in place for approximately four weeks while crews connect the replacement Bearspaw South feeder main. Here is what the restrictions cover for homeowners and for anyone with landscaping or renovation work under way.',
+    sections: [
+      {
+        heading: 'What is not allowed during Stage 4',
+        paragraphs: ['According to the City, no outdoor water use is permitted. That includes:'],
+        bullets: [
+          'Watering lawns, gardens, trees and shrubs — by sprinkler, automatic irrigation or hand-held hose.',
+          'Watering new sod, seed and young trees or shrubs.',
+          'Washing driveways, sidewalks, windows and other outdoor surfaces, and washing cars outdoors.',
+          'Filling outdoor pools, hot tubs, fountains and decorative features.'
+        ],
+        after: 'Edible food crops can still be watered, but only with a hose fitted with a spring-loaded shut-off nozzle or with a hand-held container.'
+      },
+      {
+        heading: 'What it means for construction and renovation',
+        paragraphs: ['The restrictions also cover building work:'],
+        bullets: [
+          'City (potable) water cannot be used for construction or renovation.',
+          'Concrete can’t be mixed on site with City water. Ready-mix concrete batched at a plant is allowed, but any water used after delivery has to come from a non-potable source.',
+          'Water spray testing is not allowed while Stage 4 is in effect.'
+        ],
+        after: 'If you have a patio, footing or landscaping job booked in the next few weeks, ask your contractor how the restrictions affect the schedule.'
+      },
+      {
+        heading: 'Indoor water use',
+        paragraphs: ['The City is also asking Calgarians to conserve indoors: run dishwashers and washing machines only when full, flush only when needed and keep showers to about three minutes.']
+      },
+      {
+        heading: 'Sod and trees planted this fall',
+        paragraphs: ['Sod, seed and young trees planted this fall can’t be watered while Stage 4 is in effect, and the usual watering allowance for new plantings is on hold. When the City lowers the restriction stage, check which watering rules apply before you start watering again.']
+      },
+      {
+        heading: 'How long will it last?',
+        paragraphs: ['The City says the restrictions are expected to last approximately four weeks from November 4. It has not set a fixed end date, so check the City’s outdoor water restrictions page before watering or washing anything outdoors. Businesses and organizations can ask for an exemption under the Water Utility Bylaw; the City reviews each request and notes that approval is not guaranteed.']
+      },
+      {
+        heading: 'How Josan Construction & Landscaping can help',
+        paragraphs: ['Planning a spring project? We give free estimates on landscaping, sod, patios, decks and fences across Calgary, and we speak English, Hindi, Punjabi and Urdu.']
+      }
+    ],
+    sources: [RESTRICT_SRC, RESTRICT_NEWS_SRC],
+    checked: '2026-11-04'
+  },
+  {
+    slug: 'boulevard-trees-calgary-tree-protection-bylaw',
+    title: 'City Trees in Calgary: What Homeowners Can and Can’t Do',
+    h1: 'Boulevard and Public Trees in Calgary: What Homeowners Can and Can’t Do',
+    description: 'Calgary’s Tree Protection Bylaw explained: pruning or removing a City boulevard tree, building nearby, fines, and trees on your own lot.',
+    published: '2026-11-04',
+    updated: '2026-11-04',
+    image: '/assets/testimonials/photos/photo_131.jpg',
+    imageAlt: 'Row of young trees planted in a white rock bed beside a Calgary home by Josan Construction & Landscaping',
+    related: ['trees', 'lot-gardening', 'flower-bed', 'rock'],
+    intro: 'Many Calgary homes have a City-owned tree on the boulevard next to the property. Those trees are protected by the City’s Tree Protection Bylaw, and the rules are different from the ones for trees in your own yard. Here is a plain-language summary.',
+    sections: [
+      {
+        heading: 'Which trees does the bylaw cover?',
+        paragraphs: ['The Tree Protection Bylaw applies to trees growing on land owned or controlled by the City, such as boulevards, road right-of-ways and parks. It does not apply to trees on your private property.']
+      },
+      {
+        heading: 'What you can’t do to a City tree',
+        bullets: [
+          'Prune, cut, move or remove it.',
+          'Attach anything to it, including signs, nails or electrical cords.',
+          'Spray it with anything other than water.',
+          'Plant trees or shrubs on City land.'
+        ]
+      },
+      {
+        heading: 'Want a boulevard tree pruned or removed?',
+        paragraphs: ['You need written approval from the City first. With approval, the work has to be done by a contractor on the City’s list of permitted tree contractors, or by one that meets the City’s minimum requirements — including an ISA Certified Arborist, $5 million each in auto and general liability insurance, a WCB clearance letter and a Certificate of Recognition. Start by contacting 311.']
+      },
+      {
+        heading: 'Building near a public tree',
+        paragraphs: ['If construction will come within six metres of a public tree in the road right-of-way, the City requires a Tree Protection Plan. Removing a public tree to make room for development is a last resort, and it isn’t authorized until the related development or building permit is approved. Keep this in mind when planning a new driveway, garage or major landscaping at the front of the lot.']
+      },
+      {
+        heading: 'Fines',
+        paragraphs: ['Fines under the bylaw range from $100 for attaching an object to a tree up to $1,000 for not complying with an enforcement order, and the Municipal Government Act allows fines of up to $10,000 for serious infractions. The City lists the current cost of installing a replacement tree as $565.']
+      },
+      {
+        heading: 'Trees on your own property',
+        paragraphs: ['Trees in your own yard aren’t covered by the Tree Protection Bylaw, but the City has separate bylaws on trees and shrubs that apply to both public and private property, so check them before major work. Before digging to plant a new tree, request a utility locate through Click Before You Dig.']
+      },
+      {
+        heading: 'How Josan Construction & Landscaping can help',
+        paragraphs: ['We plant trees and shrubs and build garden beds on private property across Calgary. Free estimates; we speak English, Hindi, Punjabi and Urdu.']
+      }
+    ],
+    sources: [TREE_SRC, LOCATE_SRC],
+    checked: '2026-11-04'
+  },
+  {
+    slug: 'basement-development-permit-calgary',
+    title: 'Basement Development Permits in Calgary: Fees & Steps',
+    h1: 'Developing Your Basement in Calgary: Permits, Fees and Inspections',
+    description: 'When a Calgary basement development needs a permit, current City fees, electrical and plumbing permits, smoke alarms, egress windows and inspections.',
+    published: '2026-11-04',
+    updated: '2026-11-04',
+    image: '/assets/new-basement-construction.webp',
+    imageAlt: 'Finished basement with a staircase, pot lights and a laundry area',
+    related: ['new-basement-construction', 'basement-renovations', 'framing-service', 'basement-renovation-home'],
+    intro: 'Finishing a basement is one of the most common ways Calgary homeowners add living space. If you are not adding a secondary suite, the process is simpler — but a first-time basement development still needs a building permit. Here is what the City of Calgary requires.',
+    sections: [
+      {
+        heading: 'When you need a building permit',
+        paragraphs: ['The City requires a building permit when:'],
+        bullets: [
+          'The basement is being developed for the first time.',
+          'You make structural changes.',
+          'You add new openings or move existing ones, such as windows or exterior doors.'
+        ],
+        after: 'Minor cosmetic work in an existing basement — finishes, painting and furniture — generally doesn’t need a permit.'
+      },
+      {
+        heading: 'Permit fees and timing',
+        bullets: [
+          'New basement development: $321 plus a $12.84 Safety Codes Council fee ($333.84 total).',
+          'Renovating an already-developed basement: $198 plus $7.92 ($205.92 total).',
+          'Approval typically takes about 7 days, and a building permit expires 180 days after it is issued.'
+        ],
+        after: 'These are the fees the City listed on November 4, 2026; they can change.'
+      },
+      {
+        heading: 'Electrical and plumbing permits',
+        paragraphs: ['A separate electrical permit is required for all electrical installations and renovations, and a separate plumbing permit for new plumbing or for extending or altering existing plumbing. Homeowners who own and live in the home and do the work themselves may qualify for homeowner electrical or plumbing permits.']
+      },
+      {
+        heading: 'A kitchen plus a bathroom means a suite',
+        paragraphs: ['If the basement will have both a kitchen and a bathroom, the City requires you to apply for a secondary suite instead. A wet bar is allowed, as long as it has no way to cook — no oven, stove, cooktop or microwave. Our legal basement suite guide covers those rules.']
+      },
+      {
+        heading: 'Safety requirements to plan for',
+        bullets: [
+          'Smoke alarms in all bedrooms and in hallways serving bedrooms, hard-wired and interconnected. If no hallway serves the bedrooms, they go in the common areas.',
+          'New or enlarged bedroom windows must meet the egress requirements of the National Building Code – Alberta Edition.',
+          'New openings cut into a concrete foundation wall may need a structural review — for example, an opening wider than 1.2 m.',
+          'Carbon monoxide alarms where the building code requires them.'
+        ]
+      },
+      {
+        heading: 'Inspections',
+        paragraphs: ['A framing (rough-in) inspection is required once structural changes, wall and ceiling framing, new windows and exterior doors, HVAC changes, and plumbing and electrical rough-in are complete. Inspections are booked through the City’s online inspection system.']
+      },
+      {
+        heading: 'How Josan Construction & Landscaping can help',
+        paragraphs: ['We develop basements in Calgary from bare concrete to finished space — framing, drywall, windows, bathrooms and painting. Free estimates; we speak English, Hindi, Punjabi and Urdu.']
+      }
+    ],
+    sources: [BASEMENT_SRC],
+    checked: '2026-11-04'
+  },
+  {
+    slug: 'yard-drainage-downspouts-calgary',
+    title: 'Yard Drainage in Calgary: Downspouts, Slope & Neighbours',
+    h1: 'Fixing Yard Drainage in Calgary: Downspouts, Grading and Your Neighbours',
+    description: 'Calgary lot drainage rules: who is responsible, the 2 m downspout rule, recommended slope away from the foundation, swales under fences and neighbours.',
+    published: '2026-11-04',
+    updated: '2026-11-04',
+    image: '/assets/testimonials/photos/photo_084.jpg',
+    imageAlt: 'White rock side yard with a dark river-rock dry creek bed beside a Calgary home, by Josan Construction & Landscaping',
+    related: ['bobcat-service', 'lot-gardening', 'sod', 'rock'],
+    intro: 'Water pooling against the foundation, a soggy corner of the yard or runoff flowing in from next door — drainage problems are common on Calgary lots, especially during spring melt. The City’s bylaws and homeowner guidelines are clear about who is responsible and what good drainage looks like.',
+    sections: [
+      {
+        heading: 'Who is responsible for drainage?',
+        paragraphs: ['Property owners are responsible for establishing and maintaining positive drainage on their lot — shaping the ground so surface water flows away from buildings without harming neighbouring properties or public infrastructure. Once a home is built, the City has a limited role: it doesn’t monitor later landscaping changes and doesn’t mediate neighbour disputes, unless a specific bylaw is broken.']
+      },
+      {
+        heading: 'How much slope you need',
+        paragraphs: ['The City’s homeowner guidelines say a minimum 2% slope is required for good drainage away from buildings, and a 5–10% slope is preferred, especially within 2 metres of the foundation. Over 2 metres, a 2% slope drops about 4 cm; a 5–10% slope drops 10 to 20 cm.']
+      },
+      {
+        heading: 'Downspouts',
+        bullets: [
+          'Downspouts must end at least 2 metres (6.6 ft) from any sidewalk, road, pathway, alley, lane or surface drainage facility.',
+          'Point them toward the front or back of the lot so water reaches the street or lane.',
+          'Don’t aim them at a permanent structure, including a neighbour’s house or garage.'
+        ]
+      },
+      {
+        heading: 'Swales and fences',
+        paragraphs: ['Keep drainage swales — the shallow channels that carry water along property lines — clear of blockages. If a fence is built over a swale, the City requires 15 cm (6 in) of clearance between the swale and the bottom of the fence.']
+      },
+      {
+        heading: 'What can’t go into the storm drain',
+        paragraphs: ['It is an offence to let prohibited materials into the storm system, including soil and sediment, grass and hedge clippings, sawdust, paint, soaps, hot tub water and motor oil. During landscaping work, keep topsoil and clippings off the street and out of the gutter.']
+      },
+      {
+        heading: 'If the water is coming from next door',
+        bullets: [
+          'Work out whether the problem starts on your lot or your neighbour’s.',
+          'Look for common causes, such as blocked drainage paths and swales or downspouts pointed the wrong way.',
+          'Talk to your neighbour; if that doesn’t work, Calgary Mediating Services can help.',
+          'Report a clear bylaw infraction to 311.',
+          'If you can’t find the source, the City suggests getting help from a professional engineer, a reputable landscaper, a foundation specialist or a drainage expert.'
+        ]
+      },
+      {
+        heading: 'How Josan Construction & Landscaping can help',
+        paragraphs: ['We regrade yards with our Bobcat, bring in topsoil and lay sod or rock landscaping across Calgary, Airdrie and Chestermere. Free estimates; we speak English, Hindi, Punjabi and Urdu.']
+      }
+    ],
+    sources: [LOT_DRAINAGE_SRC, DRAINAGE_SRC, LOT_GRADING_SRC],
+    checked: '2026-11-04'
+  },
+  {
+    slug: 'yardsmart-water-wise-yard-calgary',
+    title: 'Water-Wise Yards in Calgary: The City’s YardSmart Steps',
+    h1: 'Planning a Water-Wise Yard in Calgary: The City’s Six YardSmart Steps',
+    description: 'Calgary’s YardSmart steps in plain language: soil depth, lawn alternatives, local plants, mulch, rain barrels and watering wisely.',
+    published: '2026-11-04',
+    updated: '2026-11-04',
+    image: '/assets/testimonials/photos/photo_055.jpg',
+    imageAlt: 'Curved rock bed with shrubs beside a lawn and cedar fence in a Calgary yard by Josan Construction & Landscaping',
+    related: ['rock', 'flower-bed', 'artificial-grass-installation-turf', 'sod'],
+    intro: 'Between the year-round watering schedule and this fall’s Stage 4 restrictions, a Calgary yard that needs less water is easier to live with. The City’s YardSmart program sets out six steps for a yard that looks good on less water, and winter is a good time to plan.',
+    sections: [
+      {
+        heading: 'Step 1: Design your yard',
+        paragraphs: ['Start with a plan. The City offers a YardSmart planning guide and design workshops to help you lay out beds, lawn and hard surfaces before you dig.']
+      },
+      {
+        heading: 'Step 2: Rethink the lawn',
+        paragraphs: ['Consider replacing some lawn with groundcovers or other lawn alternatives that use less water and support pollinators. If you are keeping or laying grass, the City suggests asking your sod supplier about drought-tolerant turf.']
+      },
+      {
+        heading: 'Step 3: Good soil, and lots of it',
+        paragraphs: ['YardSmart recommends a base of at least eight inches (about 20 cm) of good-quality soil for a healthy garden or lawn, improved with compost. The City has a topsoil calculator to help you work out how much you need.']
+      },
+      {
+        heading: 'Step 4: Choose plants that thrive in Calgary',
+        paragraphs: ['The City publishes guides to perennials, native wildflowers, trees and shrubs, and groundcovers suited to local conditions.']
+      },
+      {
+        heading: 'Step 5: Add mulch',
+        paragraphs: ['Bark, wood chips or stone on top of the soil reduce evaporation, slow weed growth and decrease erosion. The City offers free mulch at the East Calgary Landfill.']
+      },
+      {
+        heading: 'Step 6: Water wisely',
+        bullets: [
+          'When the regular schedule is in effect, water only on your three assigned days, between midnight and 10 a.m. or between 7 p.m. and 11:59 p.m.',
+          'Use a rain barrel — a free source of soft, warm water for your yard.',
+          'Water low and slow: target the roots with a watering can, soaker hose or drip irrigation.'
+        ],
+        after: 'During higher restriction stages — like the Stage 4 restrictions that started November 4, 2026 — outdoor watering may not be allowed at all, so always check the current stage first.'
+      },
+      {
+        heading: 'How Josan Construction & Landscaping can help',
+        paragraphs: ['We install rock landscaping, flower beds, sod and artificial turf across Calgary. Free estimates; we speak English, Hindi, Punjabi and Urdu.']
+      }
+    ],
+    sources: [YARDSMART_SRC, WATER_SRC, RESTRICT_SRC],
+    checked: '2026-11-04'
   }
 ]
 

@@ -381,6 +381,96 @@
           "value": "<https://josancll.ca/blog/artificial-turf-vs-real-grass-calgary>; rel=\"canonical\""
         }
       ]
+    },
+    {
+      "source": "/llm/pages/retaining-wall-permit-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/retaining-wall-permit-calgary>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/deck-railing-height-rules-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/deck-railing-height-rules-calgary>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/garage-shed-gazebo-permit-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/garage-shed-gazebo-permit-calgary>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/utility-locates-before-you-dig-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/utility-locates-before-you-dig-calgary>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/patio-paver-installation-calgary-guide.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/patio-paver-installation-calgary-guide>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/stage-4-water-restrictions-calgary-yard-renovation.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/stage-4-water-restrictions-calgary-yard-renovation>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/boulevard-trees-calgary-tree-protection-bylaw.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/boulevard-trees-calgary-tree-protection-bylaw>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/basement-development-permit-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/basement-development-permit-calgary>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/yard-drainage-downspouts-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/yard-drainage-downspouts-calgary>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/yardsmart-water-wise-yard-calgary.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://josancll.ca/blog/yardsmart-water-wise-yard-calgary>; rel=\"canonical\""
+        }
+      ]
     }
   ]
 }
