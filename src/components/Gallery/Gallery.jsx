@@ -1,14 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './Gallery.css'
+import { site } from '../../content'
+import Lines from '../Lines'
 
-const GALLERY_ITEMS = [
-  { img: '/assets/sod.webp', title: 'Sod Installation', size: 'large' },
-  { img: '/assets/trees.webp', title: 'Trees & Lot Gardening', size: 'small' },
-  { img: '/assets/Garage.webp', title: 'Garage Building', size: 'small' },
-  { img: '/assets/patios-2.webp', title: 'Patio Design', size: 'small' },
-  { img: '/assets/rock.webp', title: 'Rock Landscaping', size: 'large' }
-]
+const GALLERY = site.home.gallery
 
 export default function Gallery() {
   const navigate = useNavigate()
@@ -29,18 +25,18 @@ export default function Gallery() {
       <div className="container">
         
         <div className="section-header reveal up">
-          <div className="section-label">Our Work</div>
-          <h2 className="section-title">Projects That Speak<br />For Themselves</h2>
+          <div className="section-label">{GALLERY.label}</div>
+          <h2 className="section-title"><Lines text={GALLERY.title} /></h2>
         </div>
 
         <div className="gallery-grid reveal up">
-          {GALLERY_ITEMS.map((item, idx) => (
+          {GALLERY.items.map((item, idx) => (
             <div
               key={idx}
               className={`gallery-item gallery-item--${item.size}`}
-              onClick={() => setActiveImg(item.img)}
+              onClick={() => setActiveImg(item.image)}
             >
-              <img src={item.img} alt={item.title} loading="lazy" />
+              <img src={item.image} alt={item.title} loading="lazy" />
               <div className="gallery-overlay">
                 <span>{item.title}</span>
               </div>
@@ -51,14 +47,14 @@ export default function Gallery() {
         {/* View Full Gallery CTA */}
         <div className="gallery-cta reveal up" style={{ textAlign: 'center', marginTop: '40px' }}>
           <p style={{ color: 'var(--gray-5)', marginBottom: '16px', fontSize: '0.95rem' }}>
-            Explore 195+ real project photos organized by service category.
+            {GALLERY.ctaText}
           </p>
           <a
             href="/gallery"
             className="btn btn-primary"
             onClick={e => { e.preventDefault(); navigate('/gallery'); window.scrollTo({ top: 0, behavior: 'instant' }) }}
           >
-            <span>View Full Gallery →</span>
+            <span>{GALLERY.ctaButton}</span>
           </a>
         </div>
 

@@ -11,6 +11,7 @@ export { CALGARY_FACTS, FACTS_DISCLAIMER, FACTS_CHECKED, RELATED_SERVICES } from
 export { getServiceCards } from './seo/serviceCards.js'
 export { WRITTEN_REVIEWS } from './seo/reviews.js'
 export { PROJECT_VIDEOS } from './seo/videos.js'
+export { site } from './content/index.js'
 
 export function render(url) {
   return renderToString(

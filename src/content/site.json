@@ -1,0 +1,871 @@
+{
+  "business": {
+    "name": "Josan Construction & Landscaping LTD",
+    "logo": "/assets/logo.png",
+    "address": "4029 Cornerstone BLVD NE, Calgary T3N 2A5",
+    "mapAddress": "4029 Cornerstone Blvd NE, Calgary, AB T3N 2A5, Canada",
+    "email": "info@josancll.ca",
+    "phones": [
+      {
+        "label": "+1 (587) 394-4029",
+        "number": "5873944029"
+      },
+      {
+        "label": "+1 (587) 227-8001",
+        "number": "5872278001"
+      }
+    ],
+    "hours": "Mon – Sat: 8:00 AM – 6:00 PM",
+    "languages": "English, Hindi, Punjabi & Urdu",
+    "yearsExperience": "8+",
+    "social": {
+      "facebook": "https://www.facebook.com/share/17AfZBYfVF/",
+      "instagram": "https://www.instagram.com/josancll?igsh=NWwyamIxMWI3MHRh",
+      "tiktok": "https://www.tiktok.com/@josancalgary",
+      "youtube": "https://youtube.com/@josancalgary?si=SjCGdM01UC8UB0iK"
+    }
+  },
+  "seo": {
+    "defaultImage": "/assets/sod.webp",
+    "home": {
+      "title": "Landscaping & Construction Calgary | Josan Construction",
+      "description": "Calgary landscaping & construction: decks, patios, fencing, sod, turf, retaining walls & basements. We speak Hindi, Punjabi & Urdu. Free quotes."
+    },
+    "gallery": {
+      "title": "Project Gallery – Decks, Patios & Landscaping Calgary | Josan",
+      "description": "Real project photos of our landscaping, custom decks, stone patios, fences and basement renovations completed for homeowners across Calgary."
+    },
+    "reviews": {
+      "title": "Reviews & Project Videos | Josan Construction Calgary",
+      "description": "Watch project videos and read reviews from Calgary homeowners who chose Josan Construction & Landscaping for patios, turf, sod, decks and more."
+    },
+    "blog": {
+      "title": "Calgary Landscaping & Construction Guides | Josan Construction",
+      "description": "Source-checked guides for Calgary homeowners: fence and deck permits, legal basement suites, new sod watering rules and artificial turf vs grass."
+    }
+  },
+  "navbar": {
+    "services": [
+      {
+        "label": "Artificial Grass / Turf",
+        "service": "artificial-grass-installation-turf"
+      },
+      {
+        "label": "Basement Renovations",
+        "service": "basement-renovations"
+      },
+      {
+        "label": "Bobcat Service",
+        "service": "bobcat-service"
+      },
+      {
+        "label": "Deck Building Services",
+        "service": "deck-building-services"
+      },
+      {
+        "label": "Decking",
+        "service": "decking"
+      },
+      {
+        "label": "Fencing Services",
+        "service": "fencing-services"
+      },
+      {
+        "label": "Flower Bed",
+        "service": "flower-bed"
+      },
+      {
+        "label": "Framing Service",
+        "service": "framing-service"
+      },
+      {
+        "label": "Garage",
+        "service": "garage"
+      },
+      {
+        "label": "Gate Building",
+        "service": "gate-building"
+      },
+      {
+        "label": "Home Renovation",
+        "service": "professional-home-renovation"
+      },
+      {
+        "label": "Kitchen Service",
+        "service": "kitchen-service"
+      },
+      {
+        "label": "Lot Gardening",
+        "service": "lot-gardening"
+      },
+      {
+        "label": "New Basement Construction",
+        "service": "new-basement-construction"
+      },
+      {
+        "label": "Painting Service",
+        "service": "painting-service"
+      },
+      {
+        "label": "Patio's",
+        "service": "patios"
+      },
+      {
+        "label": "Pergola",
+        "service": "pergola-services"
+      },
+      {
+        "label": "Railing",
+        "service": "railing"
+      },
+      {
+        "label": "Retaining Walls",
+        "service": "retaining-walls"
+      },
+      {
+        "label": "Rock",
+        "service": "rock"
+      },
+      {
+        "label": "Sod",
+        "service": "sod"
+      },
+      {
+        "label": "Trees",
+        "service": "trees"
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "slides": [
+        {
+          "image": "/assets/sod.webp",
+          "alt": "Green sod lawn"
+        },
+        {
+          "image": "/assets/trees.webp",
+          "alt": "Beautiful trees"
+        },
+        {
+          "image": "/assets/rock.webp",
+          "alt": "Rock landscaping"
+        }
+      ],
+      "badge": "✦ Calgary's Most Trusted Landscapers",
+      "titleTop": "Transform Your",
+      "titleAccent": "Outdoor Space",
+      "titleBottom": "Across Calgary",
+      "subtitle": "Expert Calgary landscaping, construction & outdoor design services. From decks and patios to full basement renovations — we build it all with care, skill, and pride. We speak English, Hindi, Punjabi & Urdu.",
+      "primaryButton": "Get a Free Quote",
+      "secondaryButton": "Explore Services",
+      "stats": [
+        {
+          "number": 8,
+          "suffix": "+",
+          "label": "Years Experience"
+        },
+        {
+          "number": 508,
+          "suffix": "+",
+          "label": "Projects Done"
+        },
+        {
+          "number": 98,
+          "suffix": "%",
+          "label": "Satisfaction"
+        }
+      ]
+    },
+    "marquee": [
+      {
+        "text": "🌿 Landscaping",
+        "service": "lot-gardening"
+      },
+      {
+        "text": "🏗️ Deck Building",
+        "service": "deck-building-services"
+      },
+      {
+        "text": "🪨 Patios",
+        "service": "patios"
+      },
+      {
+        "text": "🌲 Trees & Sod",
+        "service": "trees"
+      },
+      {
+        "text": "🔧 Fencing",
+        "service": "fencing-services"
+      },
+      {
+        "text": "🏠 Basement Renovations",
+        "service": "basement-renovations"
+      },
+      {
+        "text": "🌺 Flower Beds",
+        "service": "flower-bed"
+      },
+      {
+        "text": "⛏️ Retaining Walls",
+        "service": "retaining-walls"
+      },
+      {
+        "text": "🚜 Bobcat Service",
+        "service": "bobcat-service"
+      },
+      {
+        "text": "🎨 Painting",
+        "service": "painting-service"
+      },
+      {
+        "text": "🌾 Artificial Turf",
+        "service": "artificial-grass-installation-turf"
+      },
+      {
+        "text": "🍳 Kitchen Remodeling",
+        "service": "kitchen-service"
+      },
+      {
+        "text": "🚘 Garage Construction",
+        "service": "garage"
+      },
+      {
+        "text": "🛖 Pergola",
+        "service": "pergola-services"
+      }
+    ],
+    "about": {
+      "mainImage": {
+        "image": "/assets/Garage.webp",
+        "alt": "Josan Construction project"
+      },
+      "gridImages": [
+        {
+          "image": "/assets/Who-we-are-332-x-250-qty-4.webp",
+          "alt": "Our landscaping work"
+        },
+        {
+          "image": "/assets/Who-we-are-332-x-250-qty-4-2.webp",
+          "alt": "Paving and patios"
+        },
+        {
+          "image": "/assets/Who-we-are-332-x-250-qty-4-3.webp",
+          "alt": "Fencing and deck installation"
+        },
+        {
+          "image": "/assets/Who-we-are-332-x-250-qty-4-4.webp",
+          "alt": "Professional gardening"
+        }
+      ],
+      "badgeNumber": "8+",
+      "badgeText": "Years of\nExperience",
+      "label": "Who We Are",
+      "title": "Every detail is our care, every project is our passion.",
+      "paragraphs": [
+        "We are experienced builders with a clear vision. We design areas that bring comfort, strength, and beauty to every home we touch, making us a reliable landscaping company Calgary residents can count on.",
+        "Our workforce builds from the basement to the outdoor areas with care and skill, turning your ideas into lasting places you genuinely enjoy."
+      ],
+      "features": [
+        {
+          "icon": "⭐",
+          "title": "Award-Winning Quality",
+          "text": "Trusted by hundreds of Calgary homeowners"
+        },
+        {
+          "icon": "🛡️",
+          "title": "Fully Insured & Licensed",
+          "text": "Safe, compliant, and professional work"
+        },
+        {
+          "icon": "📋",
+          "title": "Transparent Pricing",
+          "text": "No hidden fees, no surprises"
+        }
+      ],
+      "button": "Learn More About Us"
+    },
+    "vision": {
+      "backgroundImage": {
+        "image": "/assets/patios-2.webp",
+        "alt": "Beautiful patio design"
+      },
+      "label": "Building Your Vision",
+      "title": "Your ideas are Important.\nWe make them real.",
+      "text": "Our workforce builds from the basement to the outdoor areas with care and skill, turning your ideas into lasting places you genuinely enjoy.",
+      "button": "Discover More",
+      "sideImage": {
+        "image": "/assets/Building-your-visions-400-x-400.webp",
+        "alt": "Building your visions"
+      }
+    },
+    "services": {
+      "label": "What We Offer",
+      "title": "Comprehensive Landscaping\n& Construction Services",
+      "subtitle": "From the ground up — indoor and outdoor, we handle it all with expertise and dedication.",
+      "initiallyShown": 8,
+      "cards": [
+        {
+          "service": "artificial-grass-installation-turf",
+          "title": "Artificial Grass & Turf",
+          "text": "Low-maintenance, year-round green with premium artificial turf installation.",
+          "image": "/assets/artificial-grass-installation-turf.webp"
+        },
+        {
+          "service": "deck-building-services",
+          "title": "Deck Building",
+          "text": "Custom-built decks designed for durability, beauty, and your lifestyle.",
+          "image": "/assets/deck-building-services.webp"
+        },
+        {
+          "service": "patios",
+          "title": "Patios",
+          "text": "Elegant patio designs in stone, concrete, or pavers — perfect for outdoor living.",
+          "image": "/assets/patios.webp"
+        },
+        {
+          "service": "fencing-services",
+          "title": "Fencing Services",
+          "text": "Privacy, security, and style with our wide range of fencing solutions.",
+          "image": "/assets/fencing-services.webp"
+        },
+        {
+          "service": "basement-renovations",
+          "title": "Basement Renovations",
+          "text": "Transform your basement into a functional, beautiful living space.",
+          "image": "/assets/basement-renovations.webp"
+        },
+        {
+          "service": "sod",
+          "title": "Sod Installation",
+          "text": "Instant lush lawns with professional sod laying and aftercare guidance.",
+          "image": "/assets/sod.webp"
+        },
+        {
+          "service": "retaining-walls",
+          "title": "Retaining Walls",
+          "text": "Structural and decorative retaining walls built to last for decades.",
+          "image": "/assets/retaining-walls.webp"
+        },
+        {
+          "service": "pergola-services",
+          "title": "Pergola",
+          "text": "Beautiful custom pergolas designed for shade, style, and outdoor comfort.",
+          "image": "/assets/pergola-services.webp"
+        },
+        {
+          "service": "bobcat-service",
+          "title": "Bobcat Service",
+          "text": "Heavy equipment work for excavation, grading, and land preparation.",
+          "image": "/assets/bobcat-service.webp"
+        },
+        {
+          "service": "trees",
+          "title": "Trees & Lot Gardening",
+          "text": "Tree planting, removal, and full lot gardening services for any property size.",
+          "image": "/assets/trees.webp"
+        },
+        {
+          "service": "railing",
+          "title": "Railing & Gates",
+          "text": "Custom railings and gates that combine safety with stunning aesthetics.",
+          "image": "/assets/railing.webp"
+        },
+        {
+          "service": "painting-service",
+          "title": "Painting Service",
+          "text": "Interior and exterior painting with premium materials and flawless finish.",
+          "image": "/assets/painting-service.webp"
+        },
+        {
+          "service": "flower-bed",
+          "title": "Flower Bed Design",
+          "text": "Custom flower bed design, planting, and garden edging.",
+          "image": "/assets/flower-bed.webp"
+        },
+        {
+          "service": "framing-service",
+          "title": "Framing Service",
+          "text": "Structural wood and steel framing for homes and basements.",
+          "image": "/assets/framing-service.webp"
+        },
+        {
+          "service": "garage",
+          "title": "Garage Construction",
+          "text": "Custom detached and attached garage building in Calgary.",
+          "image": "/assets/Garage.webp"
+        },
+        {
+          "service": "gate-building",
+          "title": "Gate Building",
+          "text": "Heavy-duty wooden and metal entrance gates.",
+          "image": "/assets/gate-building.webp"
+        },
+        {
+          "service": "gazebo",
+          "title": "Gazebo",
+          "text": "Custom outdoor gazebo structures for relaxation and shade.",
+          "image": "/assets/gazebo.webp"
+        },
+        {
+          "service": "professional-home-renovation",
+          "title": "Home Renovation",
+          "text": "Complete interior and exterior home remodeling services.",
+          "image": "/assets/professional-home-renovation.webp"
+        },
+        {
+          "service": "kitchen-service",
+          "title": "Kitchen Remodeling",
+          "text": "High-end kitchen cabinetry, countertops, and full renovation.",
+          "image": "/assets/kitchen-service.webp"
+        },
+        {
+          "service": "new-basement-construction",
+          "title": "New Basement Construction",
+          "text": "Legal basement suite builds from bare concrete to turn-key completion.",
+          "image": "/assets/new-basement-construction.webp"
+        },
+        {
+          "service": "rock",
+          "title": "Rock Landscaping",
+          "text": "Decorative river rock, boulders, and gravel ground cover.",
+          "image": "/assets/rock.webp"
+        }
+      ],
+      "moreText": "And many more services including Kitchen Service, Rock, Flower Beds, Framing, Garage Building & more."
+    },
+    "whyUs": {
+      "label": "Why Choose Us",
+      "title": "Strong homes built with trust,\nlasting value made with care.",
+      "cards": [
+        {
+          "icon": "👷",
+          "title": "Professional & Expert Team",
+          "text": "Our builders have years of experience. They make every basement, deck, and outdoor project strong, safe, and built perfectly."
+        },
+        {
+          "icon": "💰",
+          "title": "Clear and Affordable Pricing",
+          "text": "We keep costs clear and honest, giving you value without hidden charges, and quality results that suit your budget."
+        },
+        {
+          "icon": "📋",
+          "title": "Plan with Confidence",
+          "text": "We consult, plan, and guide you through every step — so you know exactly what to expect before work even begins."
+        },
+        {
+          "icon": "🛠️",
+          "title": "Build with Care",
+          "text": "Our experienced team handles basements, decks, and outdoor work with safe methods, appropriate tools, and quality-checked results."
+        },
+        {
+          "icon": "🏆",
+          "title": "Finish with Pride",
+          "text": "We complete every detail, clean the site, and leave you with a home upgrade that feels ready to enjoy."
+        },
+        {
+          "icon": "📍",
+          "title": "Local Calgary Experts",
+          "text": "Born and raised in Calgary, we understand the climate, soil, and unique needs of local properties better than anyone."
+        }
+      ]
+    },
+    "gallery": {
+      "label": "Our Work",
+      "title": "Projects That Speak\nFor Themselves",
+      "items": [
+        {
+          "image": "/assets/sod.webp",
+          "title": "Sod Installation",
+          "size": "large"
+        },
+        {
+          "image": "/assets/trees.webp",
+          "title": "Trees & Lot Gardening",
+          "size": "small"
+        },
+        {
+          "image": "/assets/Garage.webp",
+          "title": "Garage Building",
+          "size": "small"
+        },
+        {
+          "image": "/assets/patios-2.webp",
+          "title": "Patio Design",
+          "size": "small"
+        },
+        {
+          "image": "/assets/rock.webp",
+          "title": "Rock Landscaping",
+          "size": "large"
+        }
+      ],
+      "ctaText": "Explore 195+ real project photos organized by service category.",
+      "ctaButton": "View Full Gallery →"
+    },
+    "testimonials": {
+      "label": "Client Reviews",
+      "title": "What Our Clients Say",
+      "subtitle": "Watch real jobsite videos and read reviews from homeowners across Calgary who trusted Josan Construction & Landscaping.",
+      "videosHeading": "🎥 Real Jobsite Video Walkthroughs",
+      "videos": [
+        {
+          "video": "/assets/testimonials/testimonial_video_1.mp4",
+          "stars": "★★★★★",
+          "title": "Backyard Landscaping & Sod Installation",
+          "text": "Watch our jobsite transformation — precision sod installation and complete backyard landscaping in Calgary.",
+          "author": "Gurpreet & Family",
+          "location": "Cornerstone, Calgary",
+          "service": "Landscaping & Sod"
+        },
+        {
+          "video": "/assets/testimonials/testimonial_video_2.mp4",
+          "stars": "★★★★★",
+          "title": "Custom Decking & Retaining Wall",
+          "text": "See our custom multi-level deck building and heavy-duty stone retaining wall construction.",
+          "author": "Michael R.",
+          "location": "Saddle Ridge, Calgary",
+          "service": "Decking & Wall"
+        },
+        {
+          "video": "/assets/testimonials/testimonial_video_3.mp4",
+          "stars": "★★★★★",
+          "title": "Legal Basement Suite Renovation",
+          "text": "Tour this legal basement suite transformation from initial framing to final high-end finishes.",
+          "author": "Amandeep S.",
+          "location": "Redstone, Calgary",
+          "service": "Basement Renovation"
+        },
+        {
+          "video": "/assets/testimonials/testimonial_video_4.mp4",
+          "stars": "★★★★★",
+          "title": "Perimeter Fencing & Patio Design",
+          "text": "Check out this custom cedar fence building and modern outdoor stone patio project.",
+          "author": "Sarah & David L.",
+          "location": "Savanna, Calgary",
+          "service": "Fencing & Patio"
+        },
+        {
+          "video": "/assets/testimonials/testimonial_video_5.mp4",
+          "stars": "★★★★★",
+          "title": "Bobcat Service & Site Excavation",
+          "text": "Precision Bobcat excavation, lot grading, and site preparation executed by skilled operators.",
+          "author": "Jason K.",
+          "location": "Calgary, AB",
+          "service": "Bobcat Service"
+        },
+        {
+          "video": "/assets/testimonials/testimonial_video_6.mp4",
+          "stars": "★★★★★",
+          "title": "Whole Home Interior Renovation",
+          "text": "Full interior remodeling and structural framing project walkthrough completed by Josan Construction.",
+          "author": "Rajinder P.",
+          "location": "Cornerstone, Calgary",
+          "service": "Home Renovation"
+        }
+      ],
+      "writtenHeading": "⭐ Written Client Reviews",
+      "ctaText": "See all video testimonials and written reviews from our clients.",
+      "ctaButton": "See All Reviews & Videos →"
+    },
+    "ctaBanner": {
+      "backgroundImage": {
+        "image": "/assets/Jason.webp",
+        "alt": "Jason - Josan Construction"
+      },
+      "title": "Ready to Transform Your Property?",
+      "text": "Get a free consultation and quote from Calgary's most trusted landscaping and construction experts. No pressure, no obligation.",
+      "callButton": "📞 Call Us Now",
+      "quoteButton": "Get Free Quote"
+    }
+  },
+  "contact": {
+    "label": "Get In Touch",
+    "title": "Let's Build Something\nAmazing Together",
+    "text": "Have a project in mind? We'd love to hear about it. Reach out for a free consultation and no-obligation quote.",
+    "serviceOptions": [
+      "Artificial Grass / Turf",
+      "Basement Renovations",
+      "Bobcat Service",
+      "Deck Building",
+      "Decking",
+      "Fencing Services",
+      "Flower Bed",
+      "Framing Service",
+      "Garage",
+      "Gate Building",
+      "Gazebo",
+      "Kitchen Service",
+      "Lot Gardening",
+      "New Basement Construction",
+      "Painting Service",
+      "Patios",
+      "Pergola Services",
+      "Railing",
+      "Retaining Walls",
+      "Rock",
+      "Sod",
+      "Trees",
+      "Multiple Services"
+    ],
+    "successMessage": "✅ Thank you! We'll be in touch within 24 hours.",
+    "mapHeading": "📍 Our Location & Head Office"
+  },
+  "footer": {
+    "text": "Calgary's most trusted landscaping and construction company, delivering quality craftsmanship for over 8 years.",
+    "columns": [
+      {
+        "heading": "Services",
+        "links": [
+          {
+            "label": "Artificial Grass / Turf",
+            "service": "artificial-grass-installation-turf"
+          },
+          {
+            "label": "Deck Building",
+            "service": "deck-building-services"
+          },
+          {
+            "label": "Patios",
+            "service": "patios"
+          },
+          {
+            "label": "Fencing Services",
+            "service": "fencing-services"
+          },
+          {
+            "label": "Basement Renovations",
+            "service": "basement-renovations"
+          },
+          {
+            "label": "Sod Installation",
+            "service": "sod"
+          },
+          {
+            "label": "Retaining Walls",
+            "service": "retaining-walls"
+          },
+          {
+            "label": "Pergola & Gazebo",
+            "service": "gazebo"
+          }
+        ]
+      },
+      {
+        "heading": "More Services",
+        "links": [
+          {
+            "label": "Bobcat Service",
+            "service": "bobcat-service"
+          },
+          {
+            "label": "Trees & Gardening",
+            "service": "trees"
+          },
+          {
+            "label": "Railing & Gates",
+            "service": "railing"
+          },
+          {
+            "label": "Painting Service",
+            "service": "painting-service"
+          },
+          {
+            "label": "Kitchen Service",
+            "service": "kitchen-service"
+          },
+          {
+            "label": "Rock Landscaping",
+            "service": "rock"
+          },
+          {
+            "label": "Framing Service",
+            "service": "framing-service"
+          },
+          {
+            "label": "Flower Bed",
+            "service": "flower-bed"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 Josan Construction & Landscaping LTD. All Rights Reserved.",
+    "tagline": "Serving Calgary & surrounding areas with pride."
+  },
+  "servicePage": {
+    "badge": "Calgary & Surrounding Areas",
+    "quoteTitle": "Request a Free Quote",
+    "quoteText": "Ready to start your {service} project in Calgary? Fill out our form or call us directly for a free estimate.",
+    "quoteButton": "Get a Free Estimate",
+    "whyTitle": "Why Work With Us?",
+    "whyList": [
+      "✓ 8+ Years Calgary Experience",
+      "✓ Fully Licensed & Insured",
+      "✓ Transparent Upfront Pricing",
+      "✓ Skilled & Trusted Crew",
+      "✓ We speak English, Hindi, Punjabi & Urdu"
+    ],
+    "introVideos": {
+      "artificial-grass-installation-turf": "/assets/videos/artificial%20grass.mp4",
+      "trees": "/assets/videos/backyard%20renovaiton.mp4",
+      "basement-renovation": "/assets/videos/basement%20renovation.mp4",
+      "basement-renovations": "/assets/videos/basement%20renovation%2024.mp4",
+      "bobcat-service": "/assets/videos/bobcat.mp4",
+      "decking": "/assets/videos/deck.mp4",
+      "deck-building-services": "/assets/videos/deck%20building.mp4",
+      "fencing-services": "/assets/videos/fencing.mp4",
+      "flower-bed": "/assets/videos/flower%20bed.mp4",
+      "framing-service": "/assets/videos/framing.mp4",
+      "garage": "/assets/videos/garage.mp4",
+      "gate-building": "/assets/videos/gate%20building.mp4",
+      "gazebo": "/assets/videos/gazebo.mp4",
+      "professional-home-renovation": "/assets/videos/home%20renovation.mp4",
+      "kitchen-service": "/assets/videos/kitchen.mp4",
+      "lot-gardening": "/assets/videos/lot%20gardening%20and%20landscaping.mp4",
+      "new-basement-construction": "/assets/videos/basement%20construction.mp4",
+      "painting-service": "/assets/videos/painting.mp4",
+      "patios": "/assets/videos/patio.mp4",
+      "pergola-services": "/assets/videos/pergola.mp4",
+      "railing": "/assets/videos/railing.mp4",
+      "retaining-walls": "/assets/videos/retaining%20walls.mp4",
+      "rock": "/assets/videos/rock%20landscaping.mp4",
+      "sod": "/assets/videos/sod.mp4"
+    }
+  },
+  "galleryPage": {
+    "label": "Our Portfolio",
+    "title": "Project Gallery",
+    "subtitle": "Browse real photos from our completed landscaping & construction projects across Calgary.",
+    "categories": [
+      {
+        "id": "all",
+        "label": "All Photos",
+        "image": "/assets/sod.webp"
+      },
+      {
+        "id": "artificial-grass-installation-turf",
+        "label": "Artificial Grass & Turf",
+        "image": "/assets/artificial-grass-installation-turf.webp"
+      },
+      {
+        "id": "basement-renovation",
+        "label": "Basement Renovation",
+        "image": "/assets/basement-renovations.webp"
+      },
+      {
+        "id": "bobcat-service",
+        "label": "Bobcat Service",
+        "image": "/assets/bobcat-service.webp"
+      },
+      {
+        "id": "decking",
+        "label": "Decking",
+        "image": "/assets/decking.webp"
+      },
+      {
+        "id": "deck-building-services",
+        "label": "Deck Building",
+        "image": "/assets/deck-building-services.webp"
+      },
+      {
+        "id": "fencing-services",
+        "label": "Fencing Services",
+        "image": "/assets/fencing-services.webp"
+      },
+      {
+        "id": "flower-bed",
+        "label": "Flower Bed",
+        "image": "/assets/flower-bed.webp"
+      },
+      {
+        "id": "framing-service",
+        "label": "Framing Service",
+        "image": "/assets/framing-service.webp"
+      },
+      {
+        "id": "garage",
+        "label": "Garage Construction",
+        "image": "/assets/Garage.webp"
+      },
+      {
+        "id": "gate-building",
+        "label": "Gate Building",
+        "image": "/assets/gate-building.webp"
+      },
+      {
+        "id": "gazebo",
+        "label": "Gazebo",
+        "image": "/assets/gazebo.webp"
+      },
+      {
+        "id": "kitchen-service",
+        "label": "Kitchen Service",
+        "image": "/assets/kitchen-service.webp"
+      },
+      {
+        "id": "lot-gardening",
+        "label": "Lot Gardening",
+        "image": "/assets/lot-gardening.webp"
+      },
+      {
+        "id": "new-basement-construction",
+        "label": "New Basement Construction",
+        "image": "/assets/new-basement-construction.webp"
+      },
+      {
+        "id": "painting-service",
+        "label": "Painting Service",
+        "image": "/assets/painting-service.webp"
+      },
+      {
+        "id": "patios",
+        "label": "Patios",
+        "image": "/assets/patios.webp"
+      },
+      {
+        "id": "pergola-services",
+        "label": "Pergola Services",
+        "image": "/assets/pergola-services.webp"
+      },
+      {
+        "id": "railing",
+        "label": "Railing",
+        "image": "/assets/railing.webp"
+      },
+      {
+        "id": "retaining-walls",
+        "label": "Retaining Walls",
+        "image": "/assets/retaining-walls.webp"
+      },
+      {
+        "id": "rock",
+        "label": "Rock Landscaping",
+        "image": "/assets/rock.webp"
+      },
+      {
+        "id": "sod",
+        "label": "Sod Installation",
+        "image": "/assets/sod.webp"
+      },
+      {
+        "id": "trees",
+        "label": "Trees & Planting",
+        "image": "/assets/trees.webp"
+      }
+    ]
+  },
+  "reviewsPage": {
+    "label": "Client Feedback",
+    "title": "What Our Clients Say",
+    "subtitle": "Project videos and reviews from homeowners across Calgary who trusted Josan Construction & Landscaping.",
+    "rating": "⭐ 5.0",
+    "ctaTitle": "Ready to Start Your Project?",
+    "ctaText": "Join hundreds of satisfied Calgary homeowners. Get your free estimate today."
+  },
+  "blogPage": {
+    "heroImage": "/assets/patios.webp",
+    "badge": "Guides & Tips",
+    "title": "Calgary Landscaping & Construction Guides",
+    "subtitle": "Practical, source-checked answers for Calgary homeowners — permits, fences, decks, lawns and basement suites."
+  }
+}

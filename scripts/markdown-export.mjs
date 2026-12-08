@@ -22,18 +22,22 @@ const TOPICS = {
   renovations: ['basement-renovations', 'basement-renovation-home', 'new-basement-construction', 'professional-home-renovation', 'kitchen-service', 'framing-service', 'painting-service']
 }
 
-const CONTACT = [
-  '## Contact and service area',
-  '',
-  'Josan Construction & Landscaping LTD, 4029 Cornerstone Blvd NE, Calgary, AB T3N 2A5.',
-  '',
-  '- Phone: [+1 (587) 394-4029](tel:+15873944029) or [+1 (587) 227-8001](tel:+15872278001)',
-  '- Email: [info@josancll.ca](mailto:info@josancll.ca)',
-  '- Hours: Monday to Saturday, 8 AM to 6 PM',
-  '- Languages spoken: English, Hindi, Punjabi and Urdu',
-  '- Service area: Calgary, Airdrie, Chestermere, Cochrane and Okotoks',
-  '- Estimates: free, no-obligation quotes'
-].join('\n')
+// Contact block appended to every page; built from the editable business info (src/content/site.json).
+function contactBlock(b) {
+  const tel = n => { const d = String(n).replace(/\D/g, ''); return `tel:+${d.length === 10 ? '1' + d : d}` }
+  return [
+    '## Contact and service area',
+    '',
+    `${b.name}, ${b.mapAddress.replace(/, Canada$/, '')}.`,
+    '',
+    `- Phone: ${b.phones.map(p => `[${p.label}](${tel(p.number)})`).join(' or ')}`,
+    `- Email: [${b.email}](mailto:${b.email})`,
+    `- Hours: ${b.hours}`,
+    `- Languages spoken: ${b.languages}`,
+    '- Service area: Calgary, Airdrie, Chestermere, Cochrane and Okotoks',
+    '- Estimates: free, no-obligation quotes'
+  ].join('\n')
+}
 
 function topicOf(id) {
   for (const [topic, ids] of Object.entries(TOPICS)) if (ids.includes(id)) return topic
@@ -43,15 +47,16 @@ function topicOf(id) {
 export function exportMarkdown({ root, distDir, data }) {
   const { SITE_URL, CONTENT_UPDATED, servicesData, getServiceSeo, getServiceCards,
     CALGARY_FACTS, FACTS_DISCLAIMER, FACTS_CHECKED, RELATED_SERVICES, SERVICE_IDS,
-    WRITTEN_REVIEWS, PROJECT_VIDEOS, POSTS } = data
+    WRITTEN_REVIEWS, PROJECT_VIDEOS, POSTS, site } = data
   const origin = SITE_URL
+  const CONTACT = contactBlock(site.business)
 
   const missing = SERVICE_IDS.filter(id => topicOf(id) === 'company')
   if (missing.length) throw new Error(`markdown-export: add these services to a topic: ${missing.join(', ')}`)
 
   // Source revision = hash of the content sources (same inputs as the HTML pages)
   const hash = crypto.createHash('sha256')
-  for (const rel of ['src/services_content_all.json', 'src/seo/seoConfig.js', 'src/seo/calgaryFacts.js', 'src/seo/reviews.js', 'src/seo/videos.js', 'src/blog/posts.js', 'scripts/markdown-export.mjs']) {
+  for (const rel of ['src/services_content_all.json', 'src/seo/seoConfig.js', 'src/content/site.json', 'src/content/service-seo.json', 'src/content/calgary-facts.json', 'src/content/reviews.json', 'src/content/project-videos.json', 'src/content/blog-posts.json', 'scripts/markdown-export.mjs']) {
     hash.update(fs.readFileSync(path.join(root, rel)))
   }
   const revision = `content-${hash.digest('hex').slice(0, 12)}`

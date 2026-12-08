@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import '../ServiceDetailPage/ServiceDetailPage.css'
 import './Blog.css'
 import { POSTS } from '../../blog/posts'
+import { site } from '../../content'
+
+const PAGE = site.blogPage
 
 export default function BlogIndex() {
   const navigate = useNavigate()
@@ -11,12 +14,12 @@ export default function BlogIndex() {
 
   return (
     <div className="service-detail blog-index">
-      <header className="detail-hero" style={{ backgroundImage: "url('/assets/patios.webp')" }}>
+      <header className="detail-hero" style={{ backgroundImage: `url('${PAGE.heroImage}')` }}>
         <div className="detail-hero-overlay" />
         <div className="container detail-hero-content">
-          <span className="detail-badge">Guides &amp; Tips</span>
-          <h1 className="detail-title">Calgary Landscaping &amp; Construction Guides</h1>
-          <p className="blog-meta">Practical, source-checked answers for Calgary homeowners — permits, fences, decks, lawns and basement suites.</p>
+          <span className="detail-badge">{PAGE.badge}</span>
+          <h1 className="detail-title">{PAGE.title}</h1>
+          <p className="blog-meta">{PAGE.subtitle}</p>
         </div>
       </header>
       <div className="detail-body-section">

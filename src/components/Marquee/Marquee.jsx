@@ -1,22 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import './Marquee.css'
+import { site } from '../../content'
 
-const ITEMS = [
-  { text: '🌿 Landscaping', id: 'lot-gardening' },
-  { text: '🏗️ Deck Building', id: 'deck-building-services' },
-  { text: '🪨 Patios', id: 'patios' },
-  { text: '🌲 Trees & Sod', id: 'trees' },
-  { text: '🔧 Fencing', id: 'fencing-services' },
-  { text: '🏠 Basement Renovations', id: 'basement-renovations' },
-  { text: '🌺 Flower Beds', id: 'flower-bed' },
-  { text: '⛏️ Retaining Walls', id: 'retaining-walls' },
-  { text: '🚜 Bobcat Service', id: 'bobcat-service' },
-  { text: '🎨 Painting', id: 'painting-service' },
-  { text: '🌾 Artificial Turf', id: 'artificial-grass-installation-turf' },
-  { text: '🍳 Kitchen Remodeling', id: 'kitchen-service' },
-  { text: '🚘 Garage Construction', id: 'garage' },
-  { text: '🛖 Pergola', id: 'pergola-services' },
-]
+const ITEMS = site.home.marquee.map(m => ({ text: m.text, id: m.service }))
 
 export default function Marquee() {
   const navigate = useNavigate()

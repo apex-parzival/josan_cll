@@ -1,4 +1,7 @@
 import './CtaBanner.css'
+import { site, business, telHref } from '../../content'
+
+const CTA = site.home.ctaBanner
 
 export default function CtaBanner() {
   function scrollTo(id) {
@@ -9,19 +12,19 @@ export default function CtaBanner() {
   return (
     <section className="cta-banner" id="ctaBanner">
       <div className="cta-bg">
-        <img src="/assets/Jason.webp" alt="Jason - Josan Construction" loading="lazy" />
+        <img src={CTA.backgroundImage.image} alt={CTA.backgroundImage.alt} loading="lazy" />
         <div className="cta-overlay" />
       </div>
       <div className="container">
         <div className="cta-content reveal up">
-          <h2>Ready to Transform Your Property?</h2>
-          <p>Get a free consultation and quote from Calgary's most trusted landscaping and construction experts. No pressure, no obligation.</p>
+          <h2>{CTA.title}</h2>
+          <p>{CTA.text}</p>
           <div className="cta-actions">
-            <a href="tel:+14030000000" className="btn btn-primary btn-lg">
-              <span>📞 Call Us Now</span>
+            <a href={telHref(business.phones[0]?.number || '')} className="btn btn-primary btn-lg">
+              <span>{CTA.callButton}</span>
             </a>
             <button className="btn btn-outline light btn-lg" onClick={() => scrollTo('contact')}>
-              Get Free Quote
+              {CTA.quoteButton}
             </button>
           </div>
         </div>

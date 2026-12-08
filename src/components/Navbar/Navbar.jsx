@@ -1,39 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import './Navbar.css'
+import { site } from '../../content'
 
-const SERVICES = [
-  'Artificial Grass / Turf','Basement Renovations','Bobcat Service',
-  'Deck Building Services','Decking','Fencing Services','Flower Bed',
-  'Framing Service','Garage','Gate Building','Home Renovation','Kitchen Service',
-  'Lot Gardening','New Basement Construction','Painting Service',
-  "Patio's",'Pergola','Railing','Retaining Walls','Rock','Sod','Trees',
-]
-
-const PAGE_MAP = {
-  'Artificial Grass / Turf': 'artificial-grass-installation-turf',
-  'Basement Renovations': 'basement-renovations',
-  'Bobcat Service': 'bobcat-service',
-  'Deck Building Services': 'deck-building-services',
-  'Decking': 'decking',
-  'Fencing Services': 'fencing-services',
-  'Flower Bed': 'flower-bed',
-  'Framing Service': 'framing-service',
-  'Garage': 'garage',
-  'Gate Building': 'gate-building',
-  'Home Renovation': 'professional-home-renovation',
-  'Kitchen Service': 'kitchen-service',
-  'Lot Gardening': 'lot-gardening',
-  'New Basement Construction': 'new-basement-construction',
-  'Painting Service': 'painting-service',
-  "Patio's": 'patios',
-  'Pergola': 'pergola-services',
-  'Railing': 'railing',
-  'Retaining Walls': 'retaining-walls',
-  'Rock': 'rock',
-  'Sod': 'sod',
-  'Trees': 'trees'
-}
+const SERVICES = site.navbar.services
 
 export default function Navbar() {
   const navigate = useNavigate()
@@ -87,8 +57,7 @@ export default function Navbar() {
 
   function closeMobile() { setMenuOpen(false); setDropOpen(false) }
 
-  function handleServiceClick(serviceName) {
-    const pageId = PAGE_MAP[serviceName]
+  function handleServiceClick(pageId) {
     if (pageId) {
       navigate('/services/' + pageId)
       window.scrollTo({ top: 0, behavior: 'instant' })
@@ -151,7 +120,7 @@ export default function Navbar() {
         <div className="nav-container">
           {/* Logo */}
           <button className="nav-logo" onClick={() => handleLinkClick('home')} aria-label="Go to home">
-            <img src="/assets/logo.png" alt="Josan Construction & Landscaping LTD" className="logo-img" />
+            <img src={site.business.logo} alt={site.business.name} className="logo-img" />
           </button>
 
           {/* Desktop links */}
@@ -167,9 +136,9 @@ export default function Navbar() {
                   </button>
                   <div className="dropdown-menu">
                     <div className="dropdown-grid">
-                      {SERVICES.map(s => (
-                        <a key={s} href={`/services/${PAGE_MAP[s]}`} className="drop-item" onClick={e => { e.preventDefault(); handleServiceClick(s) }}>
-                          {s}
+                      {SERVICES.map((s, i) => (
+                        <a key={i} href={`/services/${s.service}`} className="drop-item" onClick={e => { e.preventDefault(); handleServiceClick(s.service) }}>
+                          {s.label}
                         </a>
                       ))}
                     </div>
@@ -240,9 +209,9 @@ export default function Navbar() {
                   </button>
                   {dropOpen && (
                     <div className="drawer-drop">
-                      {SERVICES.map(s => (
-                        <a key={s} href={`/services/${PAGE_MAP[s]}`} className="drawer-drop-item" onClick={e => { e.preventDefault(); handleServiceClick(s) }}>
-                          {s}
+                      {SERVICES.map((s, i) => (
+                        <a key={i} href={`/services/${s.service}`} className="drawer-drop-item" onClick={e => { e.preventDefault(); handleServiceClick(s.service) }}>
+                          {s.label}
                         </a>
                       ))}
                     </div>

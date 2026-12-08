@@ -1,17 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import './Hero.css'
+import { site } from '../../content'
 
-const SLIDES = [
-  { img: '/assets/sod.webp',    alt: 'Green sod lawn' },
-  { img: '/assets/trees.webp',  alt: 'Beautiful trees' },
-  { img: '/assets/rock.webp',   alt: 'Rock landscaping' },
-]
-
-const STATS = [
-  { target: 8,   suffix: '+', label: 'Years Experience' },
-  { target: 508, suffix: '+', label: 'Projects Done' },
-  { target: 98,  suffix: '%', label: 'Satisfaction' },
-]
+const HERO = site.home.hero
+const SLIDES = HERO.slides
+const STATS = HERO.stats.map(s => ({ target: Number(s.number) || 0, suffix: s.suffix, label: s.label }))
 
 function useCounter(target, started) {
   const [count, setCount] = useState(0)
@@ -86,33 +79,29 @@ export default function Hero() {
         <div
           key={i}
           className={`hero-slide${i === current ? ' active' : ''}`}
-          style={{ backgroundImage: `url('${s.img}')` }}
+          style={{ backgroundImage: `url('${s.image}')` }}
           role="img" aria-label={s.alt}
         />
       ))}
       <div className="hero-overlay" />
 
       <div className="hero-content">
-        <div className="hero-badge reveal up">✦ Calgary's Most Trusted Landscapers</div>
+        <div className="hero-badge reveal up">{HERO.badge}</div>
 
         <h1 className="hero-title reveal up d1">
-          Transform Your<br />
-          <span className="hero-accent">Outdoor Space</span><br />
-          Across Calgary
+          {HERO.titleTop}<br />
+          <span className="hero-accent">{HERO.titleAccent}</span><br />
+          {HERO.titleBottom}
         </h1>
 
-        <p className="hero-subtitle reveal up d2">
-          Expert Calgary landscaping, construction & outdoor design services. From decks and patios
-          to full basement renovations — we build it all with care, skill, and pride.
-          We speak English, Hindi, Punjabi &amp; Urdu.
-        </p>
+        <p className="hero-subtitle reveal up d2">{HERO.subtitle}</p>
 
         <div className="hero-actions reveal up d3">
           <button className="btn btn-primary" onClick={() => scrollTo('contact')}>
-            <span>Get a Free Quote</span>
+            <span>{HERO.primaryButton}</span>
           </button>
           <button className="btn btn-outline light" onClick={() => scrollTo('services')}>
-            Explore Services
+            {HERO.secondaryButton}
           </button>
         </div>
 

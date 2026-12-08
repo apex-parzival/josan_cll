@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import './ReviewsPage.css'
 import { PROJECT_VIDEOS } from '../../seo/videos'
 import { WRITTEN_REVIEWS } from '../../seo/reviews'
+import { site, business, telHref } from '../../content'
+
+const PAGE = site.reviewsPage
 
 // Videos live in src/seo/videos.js (shared with VideoObject structured data)
 const VIDEO_TESTIMONIALS = PROJECT_VIDEOS
@@ -37,14 +40,12 @@ export default function ReviewsPage() {
           >
             ← Back to Home
           </button>
-          <div className="section-label light">Client Feedback</div>
-          <h1 className="reviews-hero-title">What Our Clients Say</h1>
-          <p className="reviews-hero-sub">
-            Project videos and reviews from homeowners across Calgary who trusted Josan Construction & Landscaping.
-          </p>
+          <div className="section-label light">{PAGE.label}</div>
+          <h1 className="reviews-hero-title">{PAGE.title}</h1>
+          <p className="reviews-hero-sub">{PAGE.subtitle}</p>
           <div className="reviews-hero-stats">
             <div className="reviews-stat">
-              <span className="reviews-stat-num">⭐ 5.0</span>
+              <span className="reviews-stat-num">{PAGE.rating}</span>
               <span className="reviews-stat-lbl">Average Rating</span>
             </div>
             <div className="reviews-stat-divider" />
@@ -102,8 +103,8 @@ export default function ReviewsPage() {
               </div>
 
               <div className="reviews-video-track" ref={videoTrackRef}>
-                {VIDEO_TESTIMONIALS.map(v => (
-                  <div key={v.id} className="reviews-video-card">
+                {VIDEO_TESTIMONIALS.map((v, i) => (
+                  <div key={i} className="reviews-video-card">
                     <div className="reviews-video-wrapper">
                       <video
                         src={v.videoUrl}
@@ -146,8 +147,8 @@ export default function ReviewsPage() {
               </div>
 
               <div className="reviews-written-grid">
-                {WRITTEN_TESTIMONIALS.map(t => (
-                  <div key={t.id} className="reviews-written-card">
+                {WRITTEN_TESTIMONIALS.map((t, i) => (
+                  <div key={i} className="reviews-written-card">
                     <div className="rwc-top">
                       <span className="reviews-stars">{t.stars}</span>
                       <span className="reviews-service-tag">{t.service}</span>
@@ -174,11 +175,11 @@ export default function ReviewsPage() {
       <div className="reviews-cta-strip">
         <div className="container reviews-cta-inner">
           <div>
-            <h3>Ready to Start Your Project?</h3>
-            <p>Join hundreds of satisfied Calgary homeowners. Get your free estimate today.</p>
+            <h3>{PAGE.ctaTitle}</h3>
+            <p>{PAGE.ctaText}</p>
           </div>
           <div className="reviews-cta-btns">
-            <a href="tel:5873944029" className="btn btn-primary"><span>📞 Call Us Now</span></a>
+            <a href={telHref(business.phones[0]?.number || '')} className="btn btn-primary"><span>📞 Call Us Now</span></a>
             <button
               className="btn btn-outline light"
               onClick={() => { navigate('/'); setTimeout(() => { const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth' }) }, 100) }}

@@ -9,33 +9,11 @@ import { getServiceSeo } from '../../seo/seoConfig'
 import { getServiceCards } from '../../seo/serviceCards'
 import { CALGARY_FACTS, FACTS_DISCLAIMER, RELATED_SERVICES } from '../../seo/calgaryFacts'
 import { postsForService } from '../../blog/posts'
+import { site, business, telHref } from '../../content'
 
-const VIDEO_FILES = {
-  'artificial-grass-installation-turf': 'artificial grass.mp4',
-  'trees': 'backyard renovaiton.mp4',
-  'basement-renovation': 'basement renovation.mp4',
-  'basement-renovations': 'basement renovation 24.mp4',
-  'bobcat-service': 'bobcat.mp4',
-  'decking': 'deck.mp4',
-  'deck-building-services': 'deck building.mp4',
-  'fencing-services': 'fencing.mp4',
-  'flower-bed': 'flower bed.mp4',
-  'framing-service': 'framing.mp4',
-  'garage': 'garage.mp4',
-  'gate-building': 'gate building.mp4',
-  'gazebo': 'gazebo.mp4',
-  'professional-home-renovation': 'home renovation.mp4',
-  'kitchen-service': 'kitchen.mp4',
-  'lot-gardening': 'lot gardening and landscaping.mp4',
-  'new-basement-construction': 'basement construction.mp4',
-  'painting-service': 'painting.mp4',
-  'patios': 'patio.mp4',
-  'pergola-services': 'pergola.mp4',
-  'railing': 'railing.mp4',
-  'retaining-walls': 'retaining walls.mp4',
-  'rock': 'rock landscaping.mp4',
-  'sod': 'sod.mp4'
-}
+const PAGE = site.servicePage
+// Intro video played full-screen when a service page opens, per service id
+const INTRO_VIDEOS = PAGE.introVideos
 
 export default function ServiceDetailPage() {
   const { serviceId } = useParams()
@@ -46,7 +24,7 @@ export default function ServiceDetailPage() {
 
   const service = servicesData[serviceId]
   const seo = getServiceSeo(serviceId)
-  const image = service ? service.image : '/assets/sod.webp'
+  const image = service ? service.image : site.seo.defaultImage
   const servicePhotos = serviceGalleryMap[serviceId] || []
   const activePhotos = servicePhotos.filter(photo => !failedPhotos.includes(photo))
 
@@ -78,10 +56,10 @@ export default function ServiceDetailPage() {
   return (
     <article className="service-detail">
       {/* Fullscreen Motion Video Intro Overlay */}
-      {showIntro && VIDEO_FILES[serviceId] && (
+      {showIntro && INTRO_VIDEOS[serviceId] && (
         <IntroAnimation
           key={serviceId}
-          videoFile={VIDEO_FILES[serviceId]}
+          videoSrc={INTRO_VIDEOS[serviceId]}
           onComplete={handleIntroComplete}
         />
       )}
@@ -90,7 +68,7 @@ export default function ServiceDetailPage() {
       <header className="detail-hero" style={{ backgroundImage: `url('${image}')` }}>
         <div className="detail-hero-overlay" />
         <div className="container detail-hero-content">
-          <span className="detail-badge">Calgary &amp; Surrounding Areas</span>
+          <span className="detail-badge">{PAGE.badge}</span>
           <h1 className="detail-title">{seo.h1}</h1>
           <p className="detail-subtitle" style={{ color: 'rgba(255,255,255,.85)', marginTop: '12px', fontSize: '1.1rem' }}>{service.title}</p>
         </div>
@@ -194,34 +172,29 @@ export default function ServiceDetailPage() {
             {/* Right Sidebar Column */}
             <aside className="detail-sidebar">
               <div className="sidebar-card quote-sidebar">
-                <h3>Request a Free Quote</h3>
-                <p>Ready to start your {seo.name.toLowerCase()} project in Calgary? Fill out our form or call us directly for a free estimate.</p>
+                <h3>{PAGE.quoteTitle}</h3>
+                <p>{PAGE.quoteText.replace('{service}', seo.name.toLowerCase())}</p>
                 <div className="sidebar-contact-links" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <a href="tel:5873944029" className="sidebar-phone-btn">
-                    📞 Call +1 (587) 394-4029
-                  </a>
-                  <a href="tel:5872278001" className="sidebar-phone-btn" style={{ background: 'var(--g700)' }}>
-                    📞 Call +1 (587) 227-8001
-                  </a>
+                  {business.phones.map((p, i) => (
+                    <a key={i} href={telHref(p.number)} className="sidebar-phone-btn" style={i > 0 ? { background: 'var(--g700)' } : undefined}>
+                      {`📞 Call ${p.label}`}
+                    </a>
+                  ))}
                   <button className="btn btn-primary full" onClick={() => {
                     const contactSection = document.getElementById('contact')
                     if (contactSection) {
                       contactSection.scrollIntoView({ behavior: 'smooth' })
                     }
                   }}>
-                    <span>Get a Free Estimate</span>
+                    <span>{PAGE.quoteButton}</span>
                   </button>
                 </div>
               </div>
 
               <div className="sidebar-card details-sidebar">
-                <h3>Why Work With Us?</h3>
+                <h3>{PAGE.whyTitle}</h3>
                 <ul className="sidebar-features-list">
-                  <li>✓ 8+ Years Calgary Experience</li>
-                  <li>✓ Fully Licensed & Insured</li>
-                  <li>✓ Transparent Upfront Pricing</li>
-                  <li>✓ Skilled & Trusted Crew</li>
-                  <li>✓ We speak English, Hindi, Punjabi &amp; Urdu</li>
+                  {PAGE.whyList.map((item, i) => <li key={i}>{item}</li>)}
                 </ul>
               </div>
             </aside>

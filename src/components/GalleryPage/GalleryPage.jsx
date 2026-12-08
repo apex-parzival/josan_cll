@@ -3,32 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import './GalleryPage.css'
 import defaultServiceGalleryMap from '../../service_galleries_map.json'
 import { ServiceIcon } from '../Services/ServiceIcons'
+import { site, business } from '../../content'
 
-const CATEGORIES = [
-  { id: 'all', label: 'All Photos', serviceId: null, bg: '/assets/sod.webp' },
-  { id: 'artificial-grass-installation-turf', label: 'Artificial Grass & Turf', serviceId: 'artificial-grass-installation-turf', bg: '/assets/artificial-grass-installation-turf.webp' },
-  { id: 'basement-renovation', label: 'Basement Renovation', serviceId: 'basement-renovation', bg: '/assets/basement-renovations.webp' },
-  { id: 'bobcat-service', label: 'Bobcat Service', serviceId: 'bobcat-service', bg: '/assets/bobcat-service.webp' },
-  { id: 'decking', label: 'Decking', serviceId: 'decking', bg: '/assets/decking.webp' },
-  { id: 'deck-building-services', label: 'Deck Building', serviceId: 'deck-building-services', bg: '/assets/deck-building-services.webp' },
-  { id: 'fencing-services', label: 'Fencing Services', serviceId: 'fencing-services', bg: '/assets/fencing-services.webp' },
-  { id: 'flower-bed', label: 'Flower Bed', serviceId: 'flower-bed', bg: '/assets/flower-bed.webp' },
-  { id: 'framing-service', label: 'Framing Service', serviceId: 'framing-service', bg: '/assets/framing-service.webp' },
-  { id: 'garage', label: 'Garage Construction', serviceId: 'garage', bg: '/assets/Garage.webp' },
-  { id: 'gate-building', label: 'Gate Building', serviceId: 'gate-building', bg: '/assets/gate-building.webp' },
-  { id: 'gazebo', label: 'Gazebo', serviceId: 'gazebo', bg: '/assets/gazebo.webp' },
-  { id: 'kitchen-service', label: 'Kitchen Service', serviceId: 'kitchen-service', bg: '/assets/kitchen-service.webp' },
-  { id: 'lot-gardening', label: 'Lot Gardening', serviceId: 'lot-gardening', bg: '/assets/lot-gardening.webp' },
-  { id: 'new-basement-construction', label: 'New Basement Construction', serviceId: 'new-basement-construction', bg: '/assets/new-basement-construction.webp' },
-  { id: 'painting-service', label: 'Painting Service', serviceId: 'painting-service', bg: '/assets/painting-service.webp' },
-  { id: 'patios', label: 'Patios', serviceId: 'patios', bg: '/assets/patios.webp' },
-  { id: 'pergola-services', label: 'Pergola Services', serviceId: 'pergola-services', bg: '/assets/pergola-services.webp' },
-  { id: 'railing', label: 'Railing', serviceId: 'railing', bg: '/assets/railing.webp' },
-  { id: 'retaining-walls', label: 'Retaining Walls', serviceId: 'retaining-walls', bg: '/assets/retaining-walls.webp' },
-  { id: 'rock', label: 'Rock Landscaping', serviceId: 'rock', bg: '/assets/rock.webp' },
-  { id: 'sod', label: 'Sod Installation', serviceId: 'sod', bg: '/assets/sod.webp' },
-  { id: 'trees', label: 'Trees & Planting', serviceId: 'trees', bg: '/assets/trees.webp' }
-]
+const PAGE = site.galleryPage
+// 'all' shows every photo; every other id is a key in src/service_galleries_map.json
+const CATEGORIES = PAGE.categories.map(c => ({ id: c.id, label: c.label, serviceId: c.id === 'all' ? null : c.id, bg: c.image }))
 
 const SERVICE_TARGET_CATEGORIES = CATEGORIES.filter(c => c.id !== 'all')
 
@@ -39,8 +18,13 @@ export default function GalleryPage() {
   const [visibleCount, setVisibleCount] = useState(24)
   const [failedPhotos, setFailedPhotos] = useState([])
   
-  // Custom interactive gallery map state
+  // Internal photo-sorting tool: only shown when the URL has ?organize=1
+  const showOrganizer = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('organize') === '1'
+
+  // Visitors always see the published photo map (edited from /admin). Locally saved
+  // re-arrangements are only loaded inside the ?organize=1 tool.
   const [galleryMap, setGalleryMap] = useState(() => {
+    if (!showOrganizer) return defaultServiceGalleryMap
     try {
       const saved = localStorage.getItem('custom_gallery_map')
       return saved ? JSON.parse(saved) : defaultServiceGalleryMap
@@ -48,21 +32,19 @@ export default function GalleryPage() {
       return defaultServiceGalleryMap
     }
   })
-
-  // Internal photo-sorting tool: only shown when the URL has ?organize=1
-  const showOrganizer = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('organize') === '1'
   const [organizerMode, setOrganizerMode] = useState(showOrganizer)
   const [activeMenuPhoto, setActiveMenuPhoto] = useState(null)
   const [toastMsg, setToastMsg] = useState(null)
 
-  // Save to localStorage whenever map changes
+  // Save to localStorage whenever map changes (organizer tool only)
   useEffect(() => {
+    if (!showOrganizer) return
     try {
       localStorage.setItem('custom_gallery_map', JSON.stringify(galleryMap))
     } catch (e) {
       console.error('Failed to save to localStorage', e)
     }
-  }, [galleryMap])
+  }, [galleryMap, showOrganizer])
 
   // Scroll to top on mount
   useEffect(() => {
@@ -190,11 +172,9 @@ export default function GalleryPage() {
           <button className="gallery-back-btn" onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'instant' }) }}>
             ← Back to Home
           </button>
-          <div className="section-label light">Our Portfolio</div>
-          <h1 className="gallery-hero-title">Project Gallery</h1>
-          <p className="gallery-hero-sub">
-            Browse real photos from our completed landscaping & construction projects across Calgary.
-          </p>
+          <div className="section-label light">{PAGE.label}</div>
+          <h1 className="gallery-hero-title">{PAGE.title}</h1>
+          <p className="gallery-hero-sub">{PAGE.subtitle}</p>
           <div className="gallery-hero-stats">
             <div className="hero-stat">
               <span className="hero-stat-number">{getAllPhotos().length}+</span>
@@ -207,7 +187,7 @@ export default function GalleryPage() {
             </div>
             <div className="hero-stat-divider" />
             <div className="hero-stat">
-              <span className="hero-stat-number">8+</span>
+              <span className="hero-stat-number">{business.yearsExperience}</span>
               <span className="hero-stat-label">Years Experience</span>
             </div>
           </div>

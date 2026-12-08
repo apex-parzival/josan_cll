@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './ScrollSequence.css'
 
-export default function IntroAnimation({ videoFile, onComplete }) {
+export default function IntroAnimation({ videoSrc, onComplete }) {
   const videoRef = useRef(null)
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function IntroAnimation({ videoFile, onComplete }) {
     } else {
       finish()
     }
-  }, [videoFile, onComplete])
+  }, [videoSrc, onComplete])
 
   // Skip handler: Skip only when the user actively interacts with wheel, touch, or keyboard
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function IntroAnimation({ videoFile, onComplete }) {
     <div className="intro-animation-overlay">
       <video
         ref={videoRef}
-        src={`/assets/videos/${encodeURIComponent(videoFile)}`}
+        src={videoSrc}
         className="intro-animation-video"
         autoPlay
         muted

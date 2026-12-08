@@ -29,3 +29,6 @@ dist-ssr
 
 # private Markdown export verification inputs (scripts/markdown-export.mjs)
 md-source
+
+# local test uploads from the admin (npm run dev); live uploads go to Vercel Blob
+/public/uploads/
