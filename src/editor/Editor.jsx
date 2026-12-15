@@ -407,16 +407,10 @@ export default function Editor({ session }) {
     location.reload()
   }
 
-  async function logout() {
-    if (ops.length && !window.confirm('You have changes that are not published yet. Log out anyway? They stay saved on this computer.')) return
+  // Finish: log out and go back to the normal website. Unpublished edits are kept for next time.
+  async function exitEditing() {
+    if (ops.length && !window.confirm('Some changes are not published yet. Log out anyway? They stay saved on this computer and come back next time you log in.')) return
     await api.logout().catch(() => {})
-    sessionStorage.removeItem('josan-edit')
-    leaving.current = true
-    location.href = location.pathname
-  }
-
-  // Back to the normal website (stay logged in). Unpublished edits are kept for next time.
-  function exitEditing() {
     sessionStorage.removeItem('josan-edit')
     leaving.current = true
     location.href = location.pathname
@@ -518,14 +512,13 @@ export default function Editor({ session }) {
             <div className="je-menu-list" role="menu" onMouseLeave={() => setMenuOpen(false)}>
               <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setTip(true) }}>How does this work?</button>
               <a role="menuitem" href="/admin#more">More settings (Google text, chatbot, reviews…)</a>
-              <button type="button" role="menuitem" onClick={logout}>Log out</button>
             </div>
           )}
         </div>
 
         <button type="button" className="btn ghost small" onClick={exitEditing}
-          title={count ? 'Your unpublished changes are kept and come back next time you edit' : 'See the website the way visitors see it'}>
-          ✕ Exit editing
+          title={count ? 'Logs you out. Changes you have not published are kept on this computer for next time.' : 'Log out and see the website the way visitors see it'}>
+          ✕ Exit &amp; log out
         </button>
       </div>
     </>

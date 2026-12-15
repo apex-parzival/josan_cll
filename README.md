@@ -43,7 +43,7 @@ photo or video lets you upload a new one or pick from the library, and gallery g
 opens the form-based admin for things that aren't visible on the page (Google titles, chatbot).
 
 How it works (`src/editor/`): `main.jsx` loads the editor only when the `josan-edit` flag is set in
-sessionStorage (edit mode lasts for one browser tab; "Exit editing" or a new tab shows the normal site),
+sessionStorage (edit mode lasts for one browser tab; "Exit & log out" ends it),
 so visitors never download it. The editor matches the clicked text or image
 against the values in the content JSON files (`content.js`, `hittest.js`); `data-edit-scope`
 attributes on page sections tell it which part of which file a section shows, and
