@@ -128,7 +128,8 @@
 
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.06);
-  padding: 22px 0;
+  /* Extra bottom space so the floating chat button, its popup and the back-to-top arrow never cover this row */
+  padding: 22px 0 104px;
 }
 .footer-bottom > .container {
   display: flex;
@@ -213,7 +214,7 @@
     padding: 3px 0;
   }
   .footer-bottom {
-    padding: 16px 0;
+    padding: 16px 0 104px;
   }
   .footer-bottom > .container {
     flex-direction: column;

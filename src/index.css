@@ -213,26 +213,6 @@ html { scrollbar-color: var(--g500) var(--gray-2); }
 .dot.dark   { background: var(--gray-3); }
 .dot.dark.active { background: var(--g500); }
 
-/* ── Back to top ── */
-.back-to-top {
-  position: fixed; bottom: 32px; right: 32px;
-  width: 46px; height: 46px;
-  background: var(--g600); color: var(--white);
-  border-radius: var(--r-sm);
-  font-size: 1.2rem;
-  display: flex; align-items: center; justify-content: center;
-  z-index: 999; transition: var(--ease);
-  opacity: 0; transform: translateY(16px);
-  pointer-events: none;
-  box-shadow: 0 4px 20px rgba(52,160,66,.4);
-}
-.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
-.back-to-top:hover   { background: var(--g500); transform: translateY(-3px); }
-
-@media (max-width: 480px) {
-  .back-to-top { bottom: 20px; right: 16px; width: 40px; height: 40px; font-size: 1rem; }
-}
-
 @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
 @keyframes floatBadge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes scrollBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
