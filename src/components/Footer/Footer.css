@@ -137,6 +137,14 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.footer-staff {
+  font-size: .78rem;
+  color: rgba(255,255,255,.3);
+  text-decoration: none;
+}
+.footer-staff:hover {
+  color: var(--g400);
+}
 .footer-bottom p {
   font-size: .82rem;
   color: rgba(255,255,255,.35);

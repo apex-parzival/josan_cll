@@ -105,6 +105,7 @@ export default function Footer() {
         <div className="container">
           <p>{FOOTER.copyright}</p>
           <p>{FOOTER.tagline}</p>
+          <a className="footer-staff" href="/admin" rel="nofollow">Staff login</a>
         </div>
       </div>
     </footer>
