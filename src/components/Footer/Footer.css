@@ -137,13 +137,26 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.footer-bottom-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
 .footer-staff {
+  display: inline-block;
   font-size: .78rem;
-  color: rgba(255,255,255,.3);
+  font-weight: 600;
+  color: rgba(255,255,255,.75);
   text-decoration: none;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  padding: 5px 14px;
+  transition: color .2s, border-color .2s;
 }
 .footer-staff:hover {
   color: var(--g400);
+  border-color: var(--g400);
 }
 .footer-bottom p {
   font-size: .82rem;

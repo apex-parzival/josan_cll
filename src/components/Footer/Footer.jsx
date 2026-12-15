@@ -103,9 +103,11 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="container">
-          <p>{FOOTER.copyright}</p>
+          <div className="footer-bottom-left">
+            <p>{FOOTER.copyright}</p>
+            <a className="footer-staff" href="/admin" rel="nofollow">Staff login</a>
+          </div>
           <p>{FOOTER.tagline}</p>
-          <a className="footer-staff" href="/admin" rel="nofollow">Staff login</a>
         </div>
       </div>
     </footer>
