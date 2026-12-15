@@ -33,7 +33,7 @@ export default async function boot() {
   let session
   try { session = await api.session() } catch { return }
   if (!session.loggedIn) {
-    localStorage.removeItem(EDIT_FLAG)
+    sessionStorage.removeItem(EDIT_FLAG)
     // Unsaved edits are kept; tell the person how to get back to them
     if (loadDraft().length) {
       mount(() => (

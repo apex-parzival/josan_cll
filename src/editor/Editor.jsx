@@ -410,7 +410,14 @@ export default function Editor({ session }) {
   async function logout() {
     if (ops.length && !window.confirm('You have changes that are not published yet. Log out anyway? They stay saved on this computer.')) return
     await api.logout().catch(() => {})
-    localStorage.removeItem('josan-edit')
+    sessionStorage.removeItem('josan-edit')
+    leaving.current = true
+    location.href = location.pathname
+  }
+
+  // Back to the normal website (stay logged in). Unpublished edits are kept for next time.
+  function exitEditing() {
+    sessionStorage.removeItem('josan-edit')
     leaving.current = true
     location.href = location.pathname
   }
@@ -515,6 +522,11 @@ export default function Editor({ session }) {
             </div>
           )}
         </div>
+
+        <button type="button" className="btn ghost small" onClick={exitEditing}
+          title={count ? 'Your unpublished changes are kept and come back next time you edit' : 'See the website the way visitors see it'}>
+          ✕ Exit editing
+        </button>
       </div>
     </>
   )
