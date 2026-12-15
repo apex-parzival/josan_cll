@@ -11,7 +11,7 @@ export default function Vision() {
   }
 
   return (
-    <section className="vision" id="vision">
+    <section className="vision" id="vision" data-edit-scope="site:home.vision">
       <div className="vision-bg">
         <img src={VISION.backgroundImage.image} alt={VISION.backgroundImage.alt} loading="lazy" />
         <div className="vision-overlay" />

@@ -161,7 +161,7 @@ export default function GalleryPage() {
   }
 
   return (
-    <div className="gallery-page">
+    <div className="gallery-page" data-edit-scope="site:galleryPage galleries">
       {/* Toast Notification */}
       {toastMsg && <div className="gallery-toast">{toastMsg}</div>}
 
@@ -290,7 +290,7 @@ export default function GalleryPage() {
 
           {/* Photo Grid */}
           {visiblePhotos.length === 0 ? (
-            <div className="gallery-empty">
+            <div className="gallery-empty" data-edit-list={`galleries:${activeTab === 'all' ? '*' : activeTab}`}>
               <span className="gallery-empty-icon">📷</span>
               <p>No photos available for this category yet.</p>
               <button className="btn btn-outline dark" onClick={() => setActiveTab('all')}>
@@ -299,7 +299,7 @@ export default function GalleryPage() {
             </div>
           ) : (
             <>
-              <div className="gallery-photo-grid">
+              <div className="gallery-photo-grid" data-edit-scope={activeTab === 'all' ? 'galleries' : `galleries:${activeTab}`} data-edit-list={`galleries:${activeTab === 'all' ? '*' : activeTab}`}>
                 {visiblePhotos.map((photo, idx) => {
                   const isMenuOpen = activeMenuPhoto === photo
                   const currentCatLabel = getPhotoCurrentCategory(photo)

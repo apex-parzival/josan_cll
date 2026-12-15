@@ -1,0 +1,116 @@
+/* On-page editor. Lives in a shadow root (see boot.jsx); admin.css is added after this file. */
+:host { all: initial; }
+.je-root { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.45; color: #1c2421; }
+.je-root * { box-sizing: border-box; }
+.je-bar, .je-pop, .je-tip, .je-add-btn, .je-expired, .modal-backdrop { pointer-events: auto; }
+.modal-backdrop { z-index: 40; }
+
+/* Hover highlight */
+.je-hover {
+  position: fixed; pointer-events: none; z-index: 5;
+  border: 2px solid #2d9d4e; border-radius: 6px;
+  background: rgba(45, 157, 78, .08);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0);
+  transition: left .06s, top .06s, width .06s, height .06s;
+}
+.je-hover.media { border-style: dashed; background: rgba(45, 157, 78, .12); }
+.je-hover span {
+  position: absolute; left: -2px; top: -26px;
+  background: #2d9d4e; color: #fff; font-size: 12px; font-weight: 600;
+  padding: 3px 8px; border-radius: 5px 5px 5px 0; white-space: nowrap;
+}
+
+/* Bottom toolbar */
+.je-bar {
+  position: fixed; left: 16px; bottom: 16px; z-index: 20;
+  max-width: calc(100vw - 120px);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 10px 8px 14px;
+  background: #fff; border: 1px solid #dfe5e2; border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+.je-status { font-size: 13.5px; color: #4a5550; min-width: 0; max-width: 460px; }
+.je-status b { color: #1b4332; }
+.je-err { color: #b42318; }
+.je-pub.pending { color: #8a5a00; }
+.je-pub.success { color: #1b4332; font-weight: 600; }
+.je-pub.failure { color: #b42318; }
+.je-x { border: 0; background: none; cursor: pointer; color: inherit; margin-left: 6px; font-size: 12px; }
+
+.je-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 14px; color: #1b4332; user-select: none; }
+.je-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.je-switch-track { width: 38px; height: 22px; border-radius: 99px; background: #c9d1cd; position: relative; transition: background .15s; flex: none; }
+.je-switch-track::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.je-switch input:checked + .je-switch-track { background: #2d9d4e; }
+.je-switch input:checked + .je-switch-track::after { transform: translateX(16px); }
+.je-switch input:focus-visible + .je-switch-track { outline: 3px solid #95d5b2; outline-offset: 2px; }
+
+.je-menu { position: relative; }
+.je-menu-list {
+  position: absolute; bottom: calc(100% + 8px); right: 0; min-width: 260px;
+  display: flex; flex-direction: column; padding: 6px;
+  background: #fff; border: 1px solid #dfe5e2; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+.je-menu-list button, .je-menu-list a {
+  text-align: left; padding: 9px 10px; border: 0; background: none; border-radius: 6px;
+  color: #1c2421; text-decoration: none; font-size: 14px; cursor: pointer;
+}
+.je-menu-list button:hover, .je-menu-list a:hover { background: #f4f9f6; }
+
+/* Edit boxes */
+.je-pop {
+  position: fixed; z-index: 30;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px; max-height: calc(100vh - 24px); overflow-y: auto;
+  background: #fff; border: 1px solid #dfe5e2; border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+}
+.je-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.je-pop-head strong { font-size: 15px; }
+.je-pop textarea, .je-pop input[type="number"], .je-pop select {
+  width: 100%; padding: 10px 12px; border: 1px solid #c9d1cd; border-radius: 8px; background: #fff;
+  font-size: 15px; line-height: 1.45; resize: vertical;
+}
+.je-pop textarea:focus, .je-pop input:focus, .je-pop select:focus { outline: 2px solid #2d9d4e; outline-offset: 0; border-color: #2d9d4e; }
+.je-pop-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.je-where { margin: 0; font-size: 12.5px; color: #7a8580; }
+.je-hint { margin: 0; font-size: 12.5px; color: #7a8580; }
+.je-media-item { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: start; }
+.je-media-item + .je-media-item { border-top: 1px solid #eef1ef; padding-top: 10px; }
+.je-media-side { display: flex; flex-direction: column; gap: 6px; }
+.je-media-side .btn { width: 100%; }
+.danger-text { color: #b42318 !important; }
+
+.je-add-btn {
+  position: fixed; z-index: 15;
+  padding: 9px 14px; border: 0; border-radius: 99px; cursor: pointer;
+  background: #2d9d4e; color: #fff; font-weight: 700; font-size: 14px;
+  box-shadow: 0 6px 18px rgba(45, 157, 78, .45);
+}
+.je-add-btn:hover { background: #24843f; }
+
+.je-tip {
+  position: fixed; left: 16px; bottom: 84px; z-index: 25; width: min(420px, calc(100vw - 32px));
+  padding: 16px 18px; background: #12301f; color: #e8f3ec; border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35); font-size: 14px;
+}
+.je-tip strong { display: block; font-size: 16px; color: #fff; margin-bottom: 6px; }
+.je-tip ol { margin: 0 0 8px; padding-left: 20px; }
+.je-tip li { margin: 4px 0; }
+.je-tip p { margin: 0 0 12px; color: #b7d3c2; }
+
+.je-expired {
+  position: fixed; left: 16px; bottom: 16px; z-index: 20; max-width: calc(100vw - 120px);
+  padding: 12px 14px; background: #fff4dc; color: #5c3d00; border: 1px solid #f0d9a8; border-radius: 12px; font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+}
+
+@media (max-width: 640px) {
+  .je-bar { left: 8px; right: 84px; bottom: 8px; max-width: none; gap: 8px; padding: 8px; }
+  .je-status { font-size: 12.5px; flex-basis: 100%; order: -1; }
+  .je-switch { gap: 6px; font-size: 13px; }
+  .je-bar .btn.small { padding: 0 9px; font-size: .84rem; }
+  .je-pop { border-radius: 14px 14px 0 0; max-height: 75vh; }
+  .je-media-item { grid-template-columns: 1fr; }
+  .je-tip { bottom: 120px; left: 8px; }
+}

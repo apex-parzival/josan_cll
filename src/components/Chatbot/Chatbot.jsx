@@ -362,7 +362,7 @@ export default function Chatbot() {
     : currentDef?.placeholder || (flow ? 'Choose an option above' : 'Type your question…')
 
   return (
-    <div className="chatbot" onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
+    <div className="chatbot" data-edit-scope="chatbot" onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
       {open && (
         <section className="chatbot-panel" role="dialog" aria-label="Chat with Josan Construction & Landscaping">
           <header className="chatbot-header">

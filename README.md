@@ -33,6 +33,23 @@ updates in about 1–2 minutes. Every save is a normal git commit, so it can be 
 
 Code: `admin/index.html` + `src/admin/` (UI), `api/admin/*` (Vercel functions), `lib/admin/*` (login, GitHub, media).
 
+### Editing on the page (the default after login)
+
+Logging in at `/admin` (or the footer's "Staff login") opens the website itself in edit mode:
+hover shows a green box on anything editable, clicking text opens a small text box, clicking a
+photo or video lets you upload a new one or pick from the library, and gallery grids get an
+"＋ Add photos" button. A toolbar at the bottom has "Save & publish", "Undo all", an
+"Editing on/off" switch (off = links and buttons work normally) and "More settings", which
+opens the form-based admin for things that aren't visible on the page (Google titles, chatbot).
+
+How it works (`src/editor/`): `main.jsx` loads the editor only when the `josan-edit` flag is set
+in localStorage, so visitors never download it. The editor matches the clicked text or image
+against the values in the content JSON files (`content.js`, `hittest.js`); `data-edit-scope`
+attributes on page sections tell it which part of which file a section shows, and
+`data-edit-list` marks photo grids that accept new photos. Edits change the content objects in
+place and re-render the app; unsaved edits are kept in localStorage. Saving loads the latest
+file from GitHub, applies the edits to it and commits it through the same `/api/admin/content` API.
+
 ### Setup on Vercel (Project → Settings → Environment Variables)
 
 | Variable | Value |

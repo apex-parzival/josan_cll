@@ -88,7 +88,8 @@ function Welcome({ storeMode }) {
   return (
     <div className="welcome">
       <h2>Welcome</h2>
-      <p>Choose what you want to change from the menu. Every part of the website is listed in the same order you see it on the site.</p>
+      <p>The easiest way to make changes is <a href="/?edit=1"><strong>editing on the website</strong></a>: click any text or photo on the page and change it right there.</p>
+      <p>This page has the extra settings that aren’t shown on the page, like Google titles, chatbot answers and reviews. Choose one from the menu.</p>
       <ol>
         <li>Open a section and edit the text, photos or videos.</li>
         <li>Click <strong>Save &amp; publish</strong>.</li>
@@ -125,7 +126,11 @@ export default function AdminApp() {
   }, [])
 
   useEffect(() => {
-    api.session().then(setSession).catch(() => setSession({ loggedIn: false, configured: true }))
+    api.session().then(s => {
+      // Logged in and no menu item asked for: go straight to editing on the website
+      if (s.loggedIn && !location.hash.slice(1)) { location.replace('/?edit=1'); return }
+      setSession(s)
+    }).catch(() => setSession({ loggedIn: false, configured: true }))
   }, [])
 
   useEffect(() => {
@@ -232,7 +237,11 @@ export default function AdminApp() {
   if (!session) return <div className="loading-page">Loading…</div>
   if (!session.loggedIn) {
     return <Login notice={loginNotice} configured={session.configured !== false}
-      onLoggedIn={user => { setLoginNotice(''); api.session().then(setSession).catch(() => setSession({ ...session, loggedIn: true, user })) }} />
+      onLoggedIn={user => {
+        setLoginNotice('')
+        if (!location.hash.slice(1)) { location.replace('/?edit=1'); return }
+        api.session().then(setSession).catch(() => setSession({ ...session, loggedIn: true, user }))
+      }} />
   }
 
   const value = fileState?.data ? getAt(fileState.data, section.path) : undefined
@@ -254,7 +263,7 @@ export default function AdminApp() {
           <img src="/assets/logo.png" alt="" /> <span>Website admin</span>
         </a>
         <div className="topbar-right">
-          <a className="btn ghost small" href="/" target="_blank" rel="noopener">View website ↗</a>
+          <a className="btn primary small" href="/?edit=1">✏️ Edit on the website</a>
           <span className="user">{session.user}</span>
           <button type="button" className="btn ghost small" onClick={logout}>Log out</button>
         </div>

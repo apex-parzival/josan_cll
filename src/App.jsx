@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom'
 import SEO from './components/SEO/SEO'
 import Navbar from './components/Navbar/Navbar'
@@ -51,6 +51,14 @@ function NotFound() {
 // Routes + layout without a router, so it can be rendered on the client
 // (BrowserRouter) and at build time (StaticRouter, see entry-server.jsx).
 export function AppShell() {
+  // The staff on-page editor changes content in place, then asks for a re-render
+  const [, setContentVersion] = useState(0)
+  useEffect(() => {
+    const onChange = () => setContentVersion(v => v + 1)
+    window.addEventListener('josan:content-updated', onChange)
+    return () => window.removeEventListener('josan:content-updated', onChange)
+  }, [])
+
   return (
     <>
       <ScrollRevealManager />

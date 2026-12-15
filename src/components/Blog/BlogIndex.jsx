@@ -13,7 +13,7 @@ export default function BlogIndex() {
   const go = (e, path) => { e.preventDefault(); navigate(path); window.scrollTo({ top: 0, behavior: 'instant' }) }
 
   return (
-    <div className="service-detail blog-index">
+    <div className="service-detail blog-index" data-edit-scope="site:blogPage posts">
       <header className="detail-hero" style={{ backgroundImage: `url('${PAGE.heroImage}')` }}>
         <div className="detail-hero-overlay" />
         <div className="container detail-hero-content">

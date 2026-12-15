@@ -24,7 +24,7 @@ export default function Services() {
   const visibleItems = showAll ? SERVICE_ITEMS : SERVICE_ITEMS.slice(0, Number(SERVICES.initiallyShown) || 8)
 
   return (
-    <section className="services" id="services">
+    <section className="services" id="services" data-edit-scope="site:home.services">
       <div className="container">
         
         <div className="section-header reveal up">

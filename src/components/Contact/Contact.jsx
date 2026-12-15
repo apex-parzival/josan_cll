@@ -144,7 +144,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact" id="contact">
+    <section className="contact" id="contact" data-edit-scope="site:contact site:business">
       <div className="container">
         <div className="contact-grid">
           

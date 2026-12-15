@@ -116,7 +116,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar${scrolled ? ' scrolled' : ''}${!visible ? ' retracted' : ''}`} ref={navRef}>
+      <nav className={`navbar${scrolled ? ' scrolled' : ''}${!visible ? ' retracted' : ''}`} ref={navRef} data-edit-scope="site:navbar site:business">
         <div className="nav-container">
           {/* Logo */}
           <button className="nav-logo" onClick={() => handleLinkClick('home')} aria-label="Go to home">

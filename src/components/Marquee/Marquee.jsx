@@ -16,7 +16,7 @@ export default function Marquee() {
   }
 
   return (
-    <div className="marquee-strip" aria-label="Services Ticker">
+    <div className="marquee-strip" aria-label="Services Ticker" data-edit-scope="site:home.marquee">
       <div className="marquee-track">
         {doubled.map((item, i) => (
           <a key={i} href={`/services/${item.id}`} onClick={e => { e.preventDefault(); handleClick(item.id) }} className="marquee-item" tabIndex={i < ITEMS.length ? 0 : -1} aria-hidden={i >= ITEMS.length ? 'true' : undefined}>

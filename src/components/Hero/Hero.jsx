@@ -73,7 +73,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" data-edit-scope="site:home.hero">
       {/* Slides */}
       {SLIDES.map((s, i) => (
         <div

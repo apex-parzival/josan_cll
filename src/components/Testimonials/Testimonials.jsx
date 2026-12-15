@@ -21,7 +21,7 @@ export default function Testimonials() {
   }
 
   return (
-    <section className="testimonials" id="testimonials">
+    <section className="testimonials" id="testimonials" data-edit-scope="site:home.testimonials reviews">
       <div className="container">
 
         <div className="section-header reveal up visible">

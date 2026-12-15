@@ -54,7 +54,7 @@ export default function ServiceDetailPage() {
   const serviceCards = getServiceCards(service.paragraphs)
 
   return (
-    <article className="service-detail">
+    <article className="service-detail" data-edit-scope={`seo:${serviceId} services:${serviceId} facts:facts.${serviceId} site:servicePage`}>
       {/* Fullscreen Motion Video Intro Overlay */}
       {showIntro && INTRO_VIDEOS[serviceId] && (
         <IntroAnimation
@@ -150,7 +150,7 @@ export default function ServiceDetailPage() {
 
               {/* Real Project Gallery for this Service */}
               {activePhotos.length > 0 && (
-                <div className="service-gallery-block">
+                <div className="service-gallery-block" data-edit-scope={`galleries:${serviceId}`} data-edit-list={`galleries:${serviceId}`}>
                   <h3 className="service-gallery-title">📷 Real {seo.name} Projects in Calgary</h3>
                   <div className="service-gallery-grid">
                     {activePhotos.map((photo, pIdx) => (

@@ -25,7 +25,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="footer" id="footer">
+    <footer className="footer" id="footer" data-edit-scope="site:footer site:business">
       <div className="footer-top">
         <div className="container">
           <div className="footer-grid">

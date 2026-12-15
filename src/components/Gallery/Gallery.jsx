@@ -21,7 +21,7 @@ export default function Gallery() {
   }, [activeImg])
 
   return (
-    <section className="gallery" id="gallery">
+    <section className="gallery" id="gallery" data-edit-scope="site:home.gallery">
       <div className="container">
         
         <div className="section-header reveal up">

@@ -11,7 +11,7 @@ export default function About() {
   }
 
   return (
-    <section className="about" id="about">
+    <section className="about" id="about" data-edit-scope="site:home.about site:business">
       <div className="container">
         <div className="about-grid">
           

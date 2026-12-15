@@ -32,7 +32,7 @@ export default function BlogPost() {
   const others = POSTS.filter(p => p.slug !== post.slug).slice(0, 3)
 
   return (
-    <article className="service-detail blog-post">
+    <article className="service-detail blog-post" data-edit-scope={`posts:${POSTS.indexOf(post)} site:blogPage`}>
       <header className="detail-hero" style={{ backgroundImage: `url('${post.image}')` }} role="img" aria-label={post.imageAlt}>
         <div className="detail-hero-overlay" />
         <div className="container detail-hero-content">

@@ -16,3 +16,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>,
 )
+
+// Staff edit mode: after logging in at /admin, staff are sent here with ?edit=1.
+// The editor code is only downloaded in that case, so visitors never load it.
+const params = new URLSearchParams(window.location.search)
+if (params.has('edit')) {
+  localStorage.setItem('josan-edit', '1')
+  params.delete('edit')
+  const query = params.toString()
+  window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash)
+}
+if (localStorage.getItem('josan-edit') === '1' || localStorage.getItem('josan-edit-draft')) {
+  import('./editor/boot.jsx').then(m => m.default()).catch(() => {})
+}

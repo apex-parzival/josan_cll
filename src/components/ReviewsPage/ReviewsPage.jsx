@@ -29,7 +29,7 @@ export default function ReviewsPage() {
   }
 
   return (
-    <div className="reviews-page">
+    <div className="reviews-page" data-edit-scope="site:reviewsPage reviews videos">
       {/* Hero Banner */}
       <header className="reviews-hero">
         <div className="reviews-hero-overlay" />

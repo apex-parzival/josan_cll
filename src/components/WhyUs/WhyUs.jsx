@@ -6,7 +6,7 @@ const WHY = site.home.whyUs
 
 export default function WhyUs() {
   return (
-    <section className="why-us" id="why">
+    <section className="why-us" id="why" data-edit-scope="site:home.whyUs">
       <div className="why-bg" />
       <div className="container">
         

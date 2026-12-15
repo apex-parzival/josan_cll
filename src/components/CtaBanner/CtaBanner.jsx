@@ -10,7 +10,7 @@ export default function CtaBanner() {
   }
 
   return (
-    <section className="cta-banner" id="ctaBanner">
+    <section className="cta-banner" id="ctaBanner" data-edit-scope="site:home.ctaBanner site:business">
       <div className="cta-bg">
         <img src={CTA.backgroundImage.image} alt={CTA.backgroundImage.alt} loading="lazy" />
         <div className="cta-overlay" />
