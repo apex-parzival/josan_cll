@@ -45,6 +45,16 @@
 .je-switch input:checked + .je-switch-track::after { transform: translateX(16px); }
 .je-switch input:focus-visible + .je-switch-track { outline: 3px solid #95d5b2; outline-offset: 2px; }
 
+/* Staff badge + log out: always visible so it's clear how to leave */
+.je-staff {
+  font-size: 12px; font-weight: 700; color: #1d6b36; background: #e8f5ec;
+  border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+.je-bar .btn.je-logout {
+  background: #fff; color: #b42318; border: 1.5px solid #e5a29b; font-weight: 700;
+}
+.je-bar .btn.je-logout:hover { background: #fdecea; border-color: #b42318; }
+.je-menu-list .je-danger { color: #b42318; font-weight: 600; }
 .je-menu { position: relative; }
 .je-menu-list {
   position: absolute; bottom: calc(100% + 8px); right: 0; min-width: 260px;

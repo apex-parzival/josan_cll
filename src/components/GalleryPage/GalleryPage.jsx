@@ -7,11 +7,12 @@ import { site, business } from '../../content'
 
 const PAGE = site.galleryPage
 // 'all' shows every photo; every other id is a key in src/service_galleries_map.json
-const CATEGORIES = PAGE.categories.map(c => ({ id: c.id, label: c.label, serviceId: c.id === 'all' ? null : c.id, bg: c.image }))
-
-const SERVICE_TARGET_CATEGORIES = CATEGORIES.filter(c => c.id !== 'all')
+const getCategories = () => PAGE.categories.map(c => ({ id: c.id, label: c.label, serviceId: c.id === 'all' ? null : c.id, bg: c.image }))
 
 export default function GalleryPage() {
+  // Read on every render so on-page edits to the tabs show straight away
+  const CATEGORIES = getCategories()
+  const SERVICE_TARGET_CATEGORIES = CATEGORIES.filter(c => c.id !== 'all')
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('all')
   const [lightboxSrc, setLightboxSrc] = useState(null)

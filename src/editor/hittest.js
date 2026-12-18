@@ -102,7 +102,24 @@ function resolveTextTarget(node, keyOnly = false) {
   return null
 }
 
+// Elements can name their value exactly: data-edit-path="site:home.hero.stats.0.number".
+// Used where the text on screen isn't a plain copy of the value (animated counters, "+" signs).
+function pathTargetAt(x, y) {
+  const top = document.elementFromPoint(x, y)
+  const el = top && !inEditorUi(top) ? top.closest('[data-edit-path]') : null
+  if (!el) return null
+  const [alias, rest = ''] = el.getAttribute('data-edit-path').split(':')
+  const path = rest.split('.').map(k => (/^\d+$/.test(k) ? Number(k) : k))
+  const data = FILES[alias]?.data
+  const value = data ? getAt(data, path) : undefined
+  if (value == null || typeof value === 'object') return null
+  const entry = { alias, path, value, kind: typeof value === 'number' ? 'number' : 'text', order: 0 }
+  return { type: 'element', node: el, key: textKey(value), entry }
+}
+
 function textTargetAt(x, y) {
+  const exact = pathTargetAt(x, y)
+  if (exact) return exact
   const node = textNodeUnder(x, y)
   let t = node ? resolveTextTarget(node) : null
   if (!t) {

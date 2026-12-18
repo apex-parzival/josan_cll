@@ -4,7 +4,6 @@ import { site } from '../../content'
 
 const HERO = site.home.hero
 const SLIDES = HERO.slides
-const STATS = HERO.stats.map(s => ({ target: Number(s.number) || 0, suffix: s.suffix, label: s.label }))
 
 function useCounter(target, started) {
   const [count, setCount] = useState(0)
@@ -23,15 +22,15 @@ function useCounter(target, started) {
   return count
 }
 
-function StatItem({ target, suffix, label, started }) {
+function StatItem({ target, suffix, label, started, editPath }) {
   const count = useCounter(target, started)
   return (
     <div className="stat-item">
       <div className="stat-num">
-        <span className="stat-val">{count}</span>
-        <span className="stat-suf">{suffix}</span>
+        <span className="stat-val" data-edit-path={`${editPath}.number`}>{count}</span>
+        <span className="stat-suf" data-edit-path={`${editPath}.suffix`}>{suffix}</span>
       </div>
-      <span className="stat-label">{label}</span>
+      <span className="stat-label" data-edit-path={`${editPath}.label`}>{label}</span>
     </div>
   )
 }
@@ -106,10 +105,11 @@ export default function Hero() {
         </div>
 
         <div className="hero-stats reveal up d4" ref={statsRef}>
-          {STATS.map((s, i) => (
+          {HERO.stats.map((s, i) => (
             <div key={i} className="hero-stat-wrap">
               {i > 0 && <div className="stat-divider" />}
-              <StatItem {...s} started={statsVisible} />
+              <StatItem target={Number(s.number) || 0} suffix={s.suffix} label={s.label}
+                editPath={`site:home.hero.stats.${i}`} started={statsVisible} />
             </div>
           ))}
         </div>

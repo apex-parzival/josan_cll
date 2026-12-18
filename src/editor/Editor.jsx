@@ -58,14 +58,14 @@ function TextPopover({ target, vp, onApply, onClose }) {
     const el = ref.current
     if (!el) return
     el.focus()
-    el.setSelectionRange(el.value.length, el.value.length)
+    try { el.setSelectionRange(el.value.length, el.value.length) } catch { /* not supported by this input */ }
   }, [])
   const isNumber = entry.kind === 'number'
   const long = value.length > 70 || value.includes('\n')
   const apply = () => {
     if (isNumber) {
       const n = Number(value)
-      if (!Number.isFinite(n)) return
+      if (!value.trim() || !Number.isFinite(n)) return
       onApply(n)
     } else onApply(value)
   }
@@ -82,7 +82,7 @@ function TextPopover({ target, vp, onApply, onClose }) {
       </div>
       {where && <p className="je-where">{where}</p>}
       {isNumber
-        ? <input ref={ref} type="number" value={value} onChange={e => setValue(e.target.value)} />
+        ? <input ref={ref} type="text" inputMode="numeric" value={value} onChange={e => setValue(e.target.value.replace(/[^\d.]/g, ''))} />
         : <textarea ref={ref} value={value} rows={Math.min(12, Math.max(2, Math.ceil(value.length / 42) + (value.match(/\n/g) || []).length))}
             onChange={e => setValue(e.target.value)} />}
       {!isNumber && long && <p className="je-hint">Press Enter for a new line. Ctrl + Enter to finish.</p>}
@@ -478,6 +478,7 @@ export default function Editor({ session }) {
       )}
 
       <div className="je-bar" role="toolbar" aria-label="Website editor">
+        <span className="je-staff" title="You are logged in as staff">👤 Staff</span>
         <label className="je-switch" title="Turn off to use links and buttons normally">
           <input type="checkbox" checked={enabled} onChange={e => { setEnabled(e.target.checked); setActive(null) }} />
           <span className="je-switch-track" aria-hidden="true" />
@@ -512,13 +513,14 @@ export default function Editor({ session }) {
             <div className="je-menu-list" role="menu" onMouseLeave={() => setMenuOpen(false)}>
               <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setTip(true) }}>How does this work?</button>
               <a role="menuitem" href="/admin#more">More settings (Google text, chatbot, reviews…)</a>
+              <button type="button" role="menuitem" className="je-danger" onClick={() => { setMenuOpen(false); exitEditing() }}>🔒 Log out</button>
             </div>
           )}
         </div>
 
-        <button type="button" className="btn ghost small" onClick={exitEditing}
+        <button type="button" className="btn small je-logout" onClick={exitEditing}
           title={count ? 'Logs you out. Changes you have not published are kept on this computer for next time.' : 'Log out and see the website the way visitors see it'}>
-          ✕ Exit &amp; log out
+          🔒 Log out
         </button>
       </div>
     </>
